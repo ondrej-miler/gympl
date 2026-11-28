@@ -1623,7 +1623,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 TTS.init();
 
 /* ---------- záznamy pro rodiče (Google formulář) ---------- */
-const LOGCFG={url:'',entry:''};
+const LOGCFG={url:'https://docs.google.com/forms/d/e/1FAIpQLSesvetxtmLMcGvphZ98yl42uENprC6vQ0Tw1tVVwhPn7mkYzw/formResponse',entry:'entry.453268797'};
 const LOGQ='vyprava-log-fronta';
 function logQ(){try{return JSON.parse(localStorage.getItem(LOGQ)||'[]')}catch(e){return[]}}
 function logSave(a){try{localStorage.setItem(LOGQ,JSON.stringify(a.slice(-300)))}catch(e){}}
