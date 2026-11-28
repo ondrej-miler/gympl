@@ -472,7 +472,23 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
 .ranks .tag{background:var(--coral);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
 .ranks .ok{color:var(--ok);font-weight:800;font-size:20px}
 .xpl{margin:6px 0;padding-left:20px}.xpl li{margin:4px 0}
-</style></head>
+</style><style id="help-css">
+.helpbtn{margin-left:8px}
+.helpava{width:84px;height:84px;border-radius:50%;overflow:hidden;margin:0 auto 10px;background:radial-gradient(circle at 40% 35%,#fff,#cfeaf1)}
+.help details{border-radius:16px;background:rgba(0,0,0,.04);margin:8px 0;padding:2px 16px}
+.help summary{cursor:pointer;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.help p{margin:0 0 12px;font-size:17px;line-height:1.5}
+#tour{position:fixed;inset:0;z-index:90}
+#tour .tmask{position:fixed;border-radius:24px;box-shadow:0 0 0 9999px rgba(10,30,36,.62);pointer-events:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){#tour .tmask{transition:all .35s ease}#tour .tbub{transition:top .35s ease,left .35s ease}}
+#tour .tbub{position:fixed;display:flex;gap:14px;align-items:flex-start;background:#fffaf0;color:#18323a;border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#tour .tava{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;background:radial-gradient(circle at 40% 35%,#fff,#cfeaf1)}
+#tour .tbub>div{flex:1}
+#tour p{margin:0 0 12px;font-size:18px;line-height:1.45}
+#tour .tnav{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#tour .tnav small{margin-right:auto;color:#6a7a80}
+</style>
+</head>
 <body>
 <header class="top">
   <div class="row">
@@ -481,7 +497,7 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
       <p class="intro">Vyber ostrov, vyřeš 8 úloh a sbírej medaile.</p></div></div>
     </div>
     <div class="stats" id="stats"></div>
-    <button class="sndbtn" data-act="snd" aria-pressed="true" aria-label="Zapnout nebo vypnout zvuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="l">Zvuk</span></button>
+    <button class="sndbtn" data-act="snd" aria-pressed="true" aria-label="Zapnout nebo vypnout zvuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="l">Zvuk</span></button><button class="sndbtn helpbtn" data-act="help" aria-label="Jak se hraje"><b style="font-size:20px;line-height:1">?</b><span>Jak se hraje</span></button>
   </div>
 </header>
 <main>
@@ -1523,6 +1539,52 @@ function ranksView(){dlg.classList.add('open');document.body.style.overflow='hid
  <p class="note">Máš ${S.xp} XP.</p>
  <h3 class="pvh">Jak získat XP</h3><ul class="xpl"><li>Správná odpověď: 10 XP (s nápovědou nebo napodruhé 5, za snahu 3)</li><li>Dokončené kolo na ostrově: +20 XP</li><li>Bouře u Gymplu: +50 XP</li><li>Souboj s kapitánem: výhra 30 / 60 / 90 XP podle úrovně</li><li>Souboj s rodinou: 20 XP, výhra +20 XP</li><li>Maják úloh a Čtenářský záliv: podle výsledku</li></ul>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=ranks]');if(b)ranksView()});
+
+/* ---------- pravidla ---------- */
+const HELP=[
+['Co je cílem','Každý ostrov je jeden typ úloh z přijímaček na osmileté gymnázium. Matematika je nahoře, čeština pod ní. Čím víc ostrovů zvládneš, tím líp budeš připravený na opravdový test.'],
+['Ostrovy, mlha a medaile','Na ostrov se dostaneš klepnutím a tlačítkem <b>Vyplout</b>. Jedno kolo má 8 úloh. Ostrovy v mlze jsi ještě neprozkoumal – mlha zmizí po první odpovědi.<br><b>Bronz:</b> 8 odpovědí, aspoň 60 % správně. <b>Stříbro:</b> 16 odpovědí, aspoň 80 %. <b>Zlato:</b> 20 odpovědí, aspoň 90 % a k tomu body z ostrých testů.'],
+['Jak odpovídat','Čísla píšeš na velké klávesnici, u ostatních úloh klepeš na odpověď. Pak dáš <b>Odeslat</b>.<br><b>Nápověda</b> ti poradí, ale za správnou odpověď pak dostaneš jen půl bodu.<br>Když se spleteš, máš <b>druhý pokus</b> (taky za půl bodu). Po druhé chybě ti hra ukáže správný postup.'],
+['Lovec chyb','Úlohy, které ti nevyšly, se schovají do Lovce chyb a vrátí se za 1, 3, 7, 14 a 30 dní. Když je vyřešíš pětkrát, ulovil jsi je.'],
+['Dnešní kurz','Nahoře ti hra vždycky poradí, kam vyplout: na ostrov, kde jsi ještě nebyl, kde ti to jde nejméně, nebo do Lovce chyb.'],
+['Souboj s kapitánem','Na každém ostrově je pirátský kapitán. Každá správná odpověď mu ubere sílu, každá chyba ti vezme jedno ze tří srdíček. Má 3 úrovně: na první smíš nápovědu i druhý pokus, na druhé jen druhý pokus, na třetí nic – jako u testu.'],
+['Souboj s rodinou','Vyzvi tátu, mamku, Mančí, babičku, dědu nebo kamaráda. Oba řešíte stejných 8 úloh, nejdřív ty, pak soupeř – a ten druhý se nedívá! Za správnou odpověď je 10 bodů a za rychlost až 5 navíc.'],
+['Bouře u Gymplu a duch','Bouře je jako opravdový test: 12 úloh z obou předmětů, 15 minut, bez nápověd. Výsledek uvidíš až na konci. Vedle tvé loďky pluje šedý <b>duch</b> – tvoje nejlepší bouře. Zkus ho předběhnout!'],
+['Maják úloh a Čtenářský záliv','<b>Maják</b> má dlouhé slovní úlohy se třemi otázkami jako v testu, postupně těžší. <b>Čtenářský záliv</b> má delší texty a otázky k nim, jako v testu z češtiny.'],
+['Staveniště','Za každou úlohu správně napoprvé dostaneš 2 dílky, s nápovědou nebo napodruhé 1 dílek. Z dílků stavíš model každého ostrova. Za medaile roste tvůj gympl – až budeš mít všude zlato, bude hotový.'],
+['XP, hodnosti a dny v řadě','Za všechno, co uděláš, dostáváš XP a stoupáš v hodnostech od plavčíka po admirála. Přehled uvidíš, když klepneš na <b>Hodnost</b> nahoře. <b>Dny v řadě</b> počítají, kolik dní za sebou hraješ – jeden vynechaný den v týdnu nevadí.']];
+function helpView(){dlg.classList.add('open');document.body.style.overflow='hidden';card.classList.remove('wide');
+ card.innerHTML=`<div class="qhead"><h2>Jak se hraje</h2><button class="btn" data-act="close">Zavřít</button></div>
+ <div class="helpava">${AVA('happy')}</div>
+ <div class="help">${HELP.map(([h,t],i)=>`<details${i===0?' open':''}><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>
+ <div class="acts"><button class="btn pri" data-act="tour">Provést hrou znovu</button><button class="btn" data-act="ranks">Přehled hodností</button></div>`}
+/* ---------- průvodce ---------- */
+const TOUR=[
+[null,'Ahoj Matoušku! Tohle je tvoje výprava na gympl. Ukážu ti, jak to tu funguje.'],
+['#mapMA','Každý ostrov je jeden typ úloh z přijímaček. Ostrovy v mlze jsi ještě neprozkoumal.'],
+['#today','Dnešní kurz ti vždycky poradí, kam vyplout.'],
+['#mapMA .isl[data-id=cisla]','Klepni na ostrov a dej Vyplout. Kolo má 8 úloh a za dobré výsledky dostaneš bronz, stříbro a zlato.'],
+['.port.harbor','Když se spleteš, dostaneš nápovědu a druhý pokus. Úlohy, které nevyjdou, se ti vrátí v Lovci chyb.'],
+['.port.family','Vyzvi tátu nebo Mančí k souboji. A na každém ostrově na tebe čeká pirátský kapitán.'],
+['.port.stormz','Bouře u Gymplu je jako opravdový test: 12 úloh za 15 minut. Závodíš se svým duchem.'],
+['.port.build','Za správné odpovědi dostáváš dílky a stavíš modely ostrovů. Za medaile roste tvůj gympl.'],
+['[data-act=ranks]','Za všechno sbíráš XP a stoupáš v hodnostech. Klepni sem a uvidíš je všechny.'],
+['[data-act=help]','Když si nebudeš jistý, klepni na otazník. Hodně štěstí, kapitáne!']];
+const TOURKEY='vyprava-pruvodce';let TI=-1;
+function tourStart(){if(dlg.classList.contains('open'))close();TI=0;let t=document.getElementById('tour');if(!t){document.body.insertAdjacentHTML('beforeend','<div id="tour" role="dialog" aria-modal="true" aria-label="Průvodce hrou"><div class="tmask" id="tmask"></div><div class="tbub" id="tbub"></div></div>')}tourShow()}
+function tourShow(){const [sel,txt]=TOUR[TI],el=sel&&document.querySelector(sel),m=document.getElementById('tmask'),bb=document.getElementById('tbub');
+ bb.innerHTML=`<span class="tava">${AVA(TI===TOUR.length-1?'happy':'neutral')}</span><div><p>${txt}</p><div class="tnav"><small>${TI+1} / ${TOUR.length}</small><button class="btn" data-act="tskip">${TI===TOUR.length-1?'Zavřít':'Přeskočit'}</button>${TI<TOUR.length-1?'<button class="btn pri" data-act="tnext">Další</button>':'<button class="btn pri" data-act="tskip">Jdu na to!</button>'}</div></div>`;
+ if(el){el.scrollIntoView({block:'center'});}else window.scrollTo(0,0);
+ requestAnimationFrame(()=>{const W=innerWidth,H=innerHeight;let r=el?el.getBoundingClientRect():null;
+  if(r){const p=8;m.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px;opacity:1`}else m.style.cssText=`left:${W/2}px;top:${H/2}px;width:0;height:0;opacity:1`;
+  const bw=Math.min(440,W-24),bh=bb.offsetHeight||170;let top,left=Math.max(12,Math.min(W-bw-12,(r?r.left+r.width/2:W/2)-bw/2));
+  if(!r)top=H/2-bh/2;else if(r.bottom+16+bh<H)top=r.bottom+16;else if(r.top-16-bh>0)top=r.top-16-bh;else top=Math.max(12,H-bh-12);
+  bb.style.cssText=`width:${bw}px;left:${left}px;top:${top}px`;FX.snd.tap()})}
+function tourEnd(){const t=document.getElementById('tour');if(t)t.remove();TI=-1;try{localStorage.setItem(TOURKEY,'1')}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='help')helpView();else if(a==='tour'){tourStart()}else if(a==='tnext'){TI++;tourShow()}else if(a==='tskip')tourEnd()});
+window.addEventListener('resize',()=>{if(TI>=0)tourShow()});
+(()=>{let seen=false;try{seen=!!localStorage.getItem(TOURKEY)}catch(e){}if(!seen)setTimeout(()=>{if(!dlg.classList.contains('open'))tourStart()},900)})();
 
 renderAll();
 
