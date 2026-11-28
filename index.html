@@ -455,7 +455,24 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
 .ghost small{font-size:12px;color:var(--muted)}
 .port.family{color:var(--ink);background:radial-gradient(130% 110% at 25% 15%,#fff,#fde3d7 60%,#f6c9b4);box-shadow:inset 0 3px 0 rgba(255,255,255,.75),0 7px 0 #e0a48a,0 16px 26px rgba(0,0,0,.22)}
 </style>
-</head>
+<style id="ranks-css">
+.statbtn{font:inherit;font-weight:800;color:inherit;background:rgba(255,255,255,.14);text-align:left;cursor:pointer;border:0}
+.statbtn:active{transform:scale(.97)}
+.ranks{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.ranks li{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:16px;background:rgba(0,0,0,.04);opacity:.65}
+.ranks li.got{opacity:1}
+.ranks li.now{opacity:1;background:#fff3e0;box-shadow:inset 0 0 0 2px var(--coral)}
+.ranks .rb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;background:#e6dcd0;color:#6a5f52;flex:none}
+.ranks li.got .rb{background:var(--sea);color:#fff}
+.ranks li.now .rb{background:var(--coral);color:#fff}
+.ranks li>div{flex:1;display:flex;flex-direction:column;gap:3px}
+.ranks b{font-family:"Baloo 2",sans-serif;font-size:19px}
+.ranks small{color:var(--muted);font-size:13px}
+.ranks .lvl{display:block;height:8px;border-radius:4px;background:#eadfd2;overflow:hidden;max-width:260px}.ranks .lvl i{display:block;height:100%;background:var(--coral)}
+.ranks .tag{background:var(--coral);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.ranks .ok{color:var(--ok);font-weight:800;font-size:20px}
+.xpl{margin:6px 0;padding-left:20px}.xpl li{margin:4px 0}
+</style></head>
 <body>
 <header class="top">
   <div class="row">
@@ -808,7 +825,7 @@ const MEDNAME=['bez medaile','bronz','stříbro','zlato'];
 function readCard(){const max=READ.reduce((x,b)=>x+b.qs.reduce((y,q)=>y+q.pts,0),0);let best=0,done=0;READ.forEach(b=>{const a=S.reads[b.id]||[];if(a.length){done++;best+=Math.max(...a.map(x=>x.pts))}});const m=done===READ.length?(best/max>=.9?3:best/max>=.8?2:best/max>=.6?1:0):0;return`<button class="isl" data-act="rdlist" aria-label="Čtenářský záliv, ${MEDNAME[m]}">${medalSVG(m)}<b>Čtenářský záliv</b><span class="d">${nb('Delší texty s navázanými úlohami jako v testu')}</span><span class="goal">${nb(`Hotovo ${done} z ${READ.length} textů · ${best}/${max} b.`)}</span><span class="bar" aria-hidden="true"><i style="width:${Math.round(best/max*100)}%"></i></span></button>`}
 function renderTop(){const L=level(),t=TITLES[Math.min(L-1,TITLES.length-1)],p=(S.xp%250)/250*100;
  const mc=[0,0,0,0];ISL.forEach(x=>mc[medal(x.id)]++);const sk=streakInfo();
- document.getElementById('stats').innerHTML=`<div class="stat"><small>Hodnost</small>${t} · úroveň ${L}<div class="lvl"><i style="width:${p}%"></i></div><small class="xp">${S.xp%250} / 250 XP do další hodnosti</small></div><div class="stat"><small>Medaile z ${ISL.length} ostrovů</small><span class="mc">${[3,2,1].map(k=>`<span title="${MEDNAME[k]}">${medalSVG(k)}${mc[k]}</span>`).join('')}</span></div><div class="stat"><small>Dny v řadě</small>${sk.n}<small class="fr">${sk.freeUsed?'Volný den tento týden využit':'1 volný den v týdnu nevadí'}</small></div>`;
+ document.getElementById('stats').innerHTML=`<button class="stat statbtn" data-act="ranks" aria-label="Přehled hodností"><small>Hodnost ›</small>${t} · úroveň ${L}<div class="lvl"><i style="width:${p}%"></i></div><small class="xp">${S.xp%250} / 250 XP do další hodnosti</small></button><div class="stat"><small>Medaile z ${ISL.length} ostrovů</small><span class="mc">${[3,2,1].map(k=>`<span title="${MEDNAME[k]}">${medalSVG(k)}${mc[k]}</span>`).join('')}</span></div><div class="stat"><small>Dny v řadě</small>${sk.n}<small class="fr">${sk.freeUsed?'Volný den tento týden využit':'1 volný den v týdnu nevadí'}</small></div>`;
  const d=due().length;document.getElementById('dueN').textContent=d;document.getElementById('dueTxt').textContent=d?'Chyby k ulovení dnes.':S.cards.length?`Dnes nic. V krabici čeká ${S.cards.length} chyb na další dny.`:'Zatím žádné chyby v krabici.';
  document.getElementById('huntBtn').disabled=!d;const b=S.boss[S.boss.length-1];document.getElementById('bossLast').textContent=b?`Poslední bouře ${b.d.split('-').reverse().map(Number).join('. ')}: ${b.ok} z ${b.n} bodů.`:'Zatím žádná bouře.'}
 function renderPar(){const rows=ISL.map(x=>{const s=stat(x.id);return`<tr><td data-l="Ostrov">${x.name}</td><td class="n" data-l="Odpovědí">${s.n}</td><td class="n" data-l="Úspěšnost">${s.cnt?Math.round(s.avg*100)+' %':'–'}</td><td data-l="Medaile">${MEDNAME[medal(x.id)]}</td><td class="n" data-l="Ostré 2026">${(()=>{const rs=realStat(x.id);return rs?rs.p+"/"+rs.m+" b.":"–"})()}</td></tr>`}).join('');
@@ -1496,6 +1513,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='pvlim'){PV.lim=+b.dataset.k;pvpSetup()}
  else if(a==='pvgo')pvpStart();
  else if(a==='pvready'){Q.t0=Date.now();view()}});
+
+
+/* ---------- přehled hodností ---------- */
+function ranksView(){dlg.classList.add('open');document.body.style.overflow='hidden';card.classList.remove('wide');const L=level(),cur=Math.min(L-1,TITLES.length-1);
+ card.innerHTML=`<div class="qhead"><h2>Hodnosti</h2><button class="btn" data-act="close">Zavřít</button></div>
+ <p>Hodnosti jdou po sobě od plavčíka až po admirála. Každých 250 XP tě posune o úroveň výš.</p>
+ <ol class="ranks">${TITLES.map((t,i)=>{const need=i*250,got=S.xp>=need,now=i===cur;const left=need-S.xp;return`<li class="${got?'got':''}${now?' now':''}"><span class="rb">${i+1}</span><div><b>${t}</b><small>${i===TITLES.length-1?'od '+need+' XP':need+' XP'}${now&&i<TITLES.length-1?` · do hodnosti ${TITLES[i+1]} chybí ${(i+1)*250-S.xp} XP`:''}${!got?` · chybí ${left} XP`:''}</small>${now&&i<TITLES.length-1?`<span class="lvl"><i style="width:${(S.xp-need)/250*100}%"></i></span>`:''}</div>${now?'<span class="tag">Teď</span>':got?'<span class="ok">✓</span>':''}</li>`}).join('')}</ol>
+ <p class="note">Máš ${S.xp} XP.</p>
+ <h3 class="pvh">Jak získat XP</h3><ul class="xpl"><li>Správná odpověď: 10 XP (s nápovědou nebo napodruhé 5, za snahu 3)</li><li>Dokončené kolo na ostrově: +20 XP</li><li>Bouře u Gymplu: +50 XP</li><li>Souboj s kapitánem: výhra 30 / 60 / 90 XP podle úrovně</li><li>Souboj s rodinou: 20 XP, výhra +20 XP</li><li>Maják úloh a Čtenářský záliv: podle výsledku</li></ul>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=ranks]');if(b)ranksView()});
 
 renderAll();
 
