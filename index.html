@@ -401,7 +401,24 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
 .zoom{display:flex;gap:12px;align-items:center;justify-content:center;font-weight:700;margin:8px 0}
 .zoom input{width:min(240px,60vw)}
 .avadone{width:180px;height:180px;margin:10px auto;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px #fff,0 8px 20px rgba(0,0,0,.2)}
-</style></head>
+</style><style id="inter-css">
+.c3d{margin:10px 0 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.c3d canvas{width:min(100%,380px);height:280px;touch-action:none;cursor:grab;border-radius:20px;background:radial-gradient(130% 110% at 30% 15%,#f2fbfd,#d3eef6 70%);box-shadow:inset 0 0 0 2px var(--line)}
+.c3d .note{margin:0}
+.fig3{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
+.fig3 .fig{margin:0}
+.gq{display:grid;grid-template-columns:repeat(var(--gw),1fr);gap:0;width:min(100%,440px);margin:10px 0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
+.gq .gc{aspect-ratio:1/1;border:0;border-right:1px solid #b9c6ca;border-bottom:1px solid #b9c6ca;background:#fff;padding:0;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
+.gq .gc.on{background:#ff8f62}
+.gq .gc.fx{background:#138aa6;cursor:default}
+.gq.sym .gc.ax{box-shadow:inset 3px 0 0 #e0402a}
+.gq .gc.sol{outline:3px solid var(--ok);outline-offset:-4px}
+.gq .gc.sol:not(.on){background:#d9f2e3}
+.gstat{margin:0 0 8px}
+@media (prefers-reduced-motion:no-preference){.gq .gc.on{animation:fxPop .25s ease-out}.sea .ship.sailing{animation:shipRock .9s ease-in-out}}
+@keyframes shipRock{25%{transform:rotate(-6deg)}75%{transform:rotate(5deg)}}
+</style>
+</head>
 <body>
 <header class="top">
   <div class="row">
@@ -592,7 +609,7 @@ function gridSVG(w,h,cut){const cs=24,W=(w+2)*cs,H=(h+2)*cs;let r='';
  let g='';for(let i=0;i<=w+2;i++)g+=`<line x1="${i*cs}" y1="0" x2="${i*cs}" y2="${H}"/>`;for(let i=0;i<=h+2;i++)g+=`<line x1="0" y1="${i*cs}" x2="${W}" y2="${i*cs}"/>`;
  return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Obrazec ve čtvercové síti">${r}<g stroke="currentColor" stroke-opacity=".35">${g}</g></svg>`}
 function inCut(x,y,w,h,c){const L=x<c.w,Rr=x>=w-c.w,T=y<c.h,B=y>=h-c.h;return[L&&T,Rr&&T,L&&B,Rr&&B][c.corner]}
-G.sit=()=>{const v=R(1,4);
+G.sit=()=>{const v=R(1,6);if(v>=5)return gridGen();
  if(v<=2){const w=R(4,8),h=R(3,6);const cut=Math.random()<.75?{w:R(1,w-2),h:R(1,h-2),corner:R(0,3)}:null;const S=w*h-(cut?cut.w*cut.h:0);
   if(v===1)return{k:'num',u:'cm²',fig:gridSVG(w,h,cut),t:'Strana jednoho čtverečku měří 1 cm. Jaký je obsah vybarveného obrazce?',a:S,h:'Spočítej čtverečky – nebo celý obdélník minus výřez.',s:cut?`Celý obdélník ${w} × ${h} = ${w*h} čtverečků, výřez ${cut.w} × ${cut.h} = ${cut.w*cut.h}. Obsah ${w*h} − ${cut.w*cut.h} = ${S} cm².`:`${w} × ${h} = ${S} cm².`};
   return{k:'num',u:'cm',fig:gridSVG(w,h,cut),t:'Strana jednoho čtverečku měří 1 cm. Jaký je obvod vybarveného obrazce?',a:2*(w+h),h:cut?'Výřez v rohu obvod nemění – zkus jeho hrany v duchu posunout ven.':'Obvod = součet všech stran.',s:cut?`Hrany výřezu jdou posunout na místo chybějícího rohu, takže obvod je jako u obdélníku ${w} × ${h}: 2 · (${w} + ${h}) = ${2*(w+h)} cm.`:`2 · (${w} + ${h}) = ${2*(w+h)} cm.`}}
@@ -606,10 +623,10 @@ function cubeSVG(H){const r=H.length,c=H[0].length,cs=52,W=c*cs+20,Ht=r*cs+60;le
  return`<svg viewBox="0 0 ${W+60} ${Ht}" width="${W+60}" height="${Ht}" role="img" aria-label="Plán stavby z krychlí">${s}</svg>`}
 G.krychle=()=>{let H,r,c,sum,mx;do{r=R(2,3);c=R(2,4);H=Array.from({length:r},()=>Array.from({length:c},()=>R(0,3)));sum=H.flat().reduce((a,b)=>a+b,0);mx=Math.max(...H.flat())}while(sum<4||mx<2||H.some(row=>row.every(x=>!x))||H[0].some((_,j)=>H.every(row=>!row[j])));
  const intro='Plán ukazuje stavbu shora. Číslo ve čtverci říká, kolik krychlí stojí na sobě.';const v=R(1,4);
- if(v===1)return{k:'num',fig:cubeSVG(H),t:`${intro} Kolik krychlí má celá stavba?`,a:sum,h:'Sečti všechna čísla.',s:`${H.flat().filter(x=>x).join(' + ')} = ${sum}.`};
- if(v===2){const full=r*c*mx;return{k:'num',fig:cubeSVG(H),t:`${intro} Kolik krychlí musíš přidat, aby vznikl celý kvádr o rozměrech ${c} × ${r} × ${mx} krychlí?`,a:full-sum,h:'Kolik krychlí má celý kvádr? Kolik už jich je?',s:`Kvádr má ${c} · ${r} · ${mx} = ${full} krychlí. Stavba má ${sum}. Chybí ${full} − ${sum} = ${full-sum}.`}}
- if(v===3){const cols=[...Array(c).keys()].map(j=>Math.max(...H.map(row=>row[j])));const a=cols.reduce((x,y)=>x+y,0);return{k:'num',fig:cubeSVG(H),t:`${intro} Kolik čtverečků uvidíš, když se na stavbu podíváš zepředu (od šipky)?`,a,h:'V každém sloupci plánu (odshora dolů) uvidíš jen nejvyšší věž.',s:`Nejvyšší věže ve sloupcích zleva: ${cols.join(', ')}. Celkem ${cols.join(' + ')} = ${a}.`}}
- const rows=H.map(row=>Math.max(...row));const a=rows.reduce((x,y)=>x+y,0);return{k:'num',fig:cubeSVG(H),t:`${intro} Kolik čtverečků uvidíš, když se na stavbu podíváš zprava?`,a,h:'V každém řádku plánu uvidíš zprava jen nejvyšší věž.',s:`Nejvyšší věže v řádcích shora: ${rows.join(', ')}. Celkem ${rows.join(' + ')} = ${a}.`}};
+ if(v===1)return{k:'num',fig:cubeSVG(H),cube:H,t:`${intro} Kolik krychlí má celá stavba?`,a:sum,h:'Sečti všechna čísla.',s:`${H.flat().filter(x=>x).join(' + ')} = ${sum}.`};
+ if(v===2){const full=r*c*mx;return{k:'num',fig:cubeSVG(H),cube:H,t:`${intro} Kolik krychlí musíš přidat, aby vznikl celý kvádr o rozměrech ${c} × ${r} × ${mx} krychlí?`,a:full-sum,h:'Kolik krychlí má celý kvádr? Kolik už jich je?',s:`Kvádr má ${c} · ${r} · ${mx} = ${full} krychlí. Stavba má ${sum}. Chybí ${full} − ${sum} = ${full-sum}.`}}
+ if(v===3){const cols=[...Array(c).keys()].map(j=>Math.max(...H.map(row=>row[j])));const a=cols.reduce((x,y)=>x+y,0);return{k:'num',fig:cubeSVG(H),cube:H,t:`${intro} Kolik čtverečků uvidíš, když se na stavbu podíváš zepředu (od šipky)?`,a,h:'V každém sloupci plánu (odshora dolů) uvidíš jen nejvyšší věž.',s:`Nejvyšší věže ve sloupcích zleva: ${cols.join(', ')}. Celkem ${cols.join(' + ')} = ${a}.`}}
+ const rows=H.map(row=>Math.max(...row));const a=rows.reduce((x,y)=>x+y,0);return{k:'num',fig:cubeSVG(H),cube:H,t:`${intro} Kolik čtverečků uvidíš, když se na stavbu podíváš zprava?`,a,h:'V každém řádku plánu uvidíš zprava jen nejvyšší věž.',s:`Nejvyšší věže v řádcích shora: ${rows.join(', ')}. Celkem ${rows.join(' + ')} = ${a}.`}};
 
 G.rady=()=>{const v=R(1,6);let seq,a,s;
  if(v===1){const x=R(2,30),d=R(3,15);seq=[0,1,2,3,4].map(i=>x+i*d);a=x+5*d;s=`Každé další číslo je o ${d} větší. ${seq[4]} + ${d} = ${a}.`}
@@ -712,7 +729,7 @@ const REAL=[
  {code:'C5D',sub:'ČJ',name:'Čeština · 2. náhradní termín 2026',min:60,ts:CU+'C5D_2026_TS.pdf',ksr:CU+'C5D_2026_KSR.pdf',tasks:[T('1',1,'text','Porozumění textu'),T('2',1,'text','Porozumění části textu'),T('3',1,'druhy','Příslovce, nebo ohebné slovo'),T('4',3,'pravopis','Správnost vět'),T('5',2,'tvary','Druhy předpon'),T('6',2,'tvary','Slova podle zadání'),T('7',2,'text','Vyplývá z textu?'),T('8',2,'tvary','Podstatná jména ve 2. pádě'),T('9',1,'tvary','Typ slovesa'),T('10',1,'slova','Význam slova v kontextu'),T('11',1,'text','Umělecký, nebo neumělecký text'),T('12',4,'pravopis','Najdi a oprav 4 chyby'),T('13',3,'text','Seřazení částí textu'),T('14',2,'tvary','Věta se 7. pádem mn. č.'),T('15',1,'pravopis','Správnost vět'),T('16',1,'text','Vypravěč a čtenář'),T('17',3,'tvary','Slova s předponou pa-'),T('18',2,'text','Vyplývá z textu?'),T('19',1,'slova','Nadřazená a podřazená slova'),T('20',1,'text','Vyhledání informace'),T('21',3,'slova','Dvojice, které nejsou antonyma'),T('22',2,'skladba','Podměty v textu'),T('23',1,'tvary','Vzory přídavných jmen'),T('24',1,'pravopis','Věta s chybou'),T('25',2,'text','Vyplývá z textu?'),T('26',1,'skladba','Věta jednoduchá a souvětí'),T('27',1,'tvary','Chybný tvar slova'),T('28',4,'text','Přiřazení popisů k obrázkům')]},
 ];
 
-function gen(id){const q=G[id]();q.isl=id;q.key=id+':'+q.t+(q.fig||'')+(q.k==='order'?':'+q.it.map(o=>o.t).sort().join('|'):'');return q}
+function gen(id){const q=G[id]();q.isl=id;q.key=id+':'+q.t+(q.fig||'')+(q.g?':'+q.g.sol.join(','):'')+(q.k==='order'?':'+q.it.map(o=>o.t).sort().join('|'):'');return q}
 
 /* ---------- stav ---------- */
 const LS='vyprava-gympl-v1';
@@ -936,7 +953,7 @@ let Q=null,timer=0;
 function start(mode,id){let qs=[];
  if(mode==='isl'){const seen=new Set();let g=0;while(qs.length<8&&g<80){const q=gen(id);g++;if(seen.has(q.key))continue;seen.add(q.key);qs.push(q)}}
  if(mode==='boss'){const ma=shuf(ISL.filter(x=>x.sub==='MA').map(x=>x.id)),cj=shuf(ISL.filter(x=>x.sub==='ČJ').map(x=>x.id));const ids=[...ma,...cj.slice(0,5)];qs=ids.map(gen)}
- if(mode==='hunt'){qs=shuf(due().filter(c=>c.q&&(c.q.k==='mc'?Array.isArray(c.q.ch)&&c.q.ch.length>1:c.q.k==='order'?Array.isArray(c.q.it):c.q.k==='num'))).slice(0,10).map(c=>c.q);if(!qs.length)return}
+ if(mode==='hunt'){qs=shuf(due().filter(c=>c.q&&(c.q.k==='mc'?Array.isArray(c.q.ch)&&c.q.ch.length>1:c.q.k==='order'?Array.isArray(c.q.it):c.q.k==='num'||(c.q.k==='grid'&&c.q.g)))).slice(0,10).map(c=>c.q);if(!qs.length)return}
  if(mode==='isl')S.lastIsl=id;Q={mode,id,qs,i:0,res:[],hint:false,sel:null,done:false,t0:Date.now(),xp:0,combo:0,first:0,m0:mode==='isl'?medal(id):0};
  dlg.classList.add('open');document.body.style.overflow='hidden';
  if(mode==='boss'){clearInterval(timer);timer=setInterval(tick,1000)}
@@ -948,28 +965,32 @@ function view(){const q=Q.qs[Q.i];Q.hint=false;Q.sel=null;Q.done=false;Q.ord=[];
  let ans='';
  if(q.k==='mc')ans=`<div class="choices">${q.ch.map((c,i)=>`<button class="ch" data-act="pick" data-i="${i}">${nb(c)}</button>`).join('')}</div>`;
  if(q.k==='num')ans=`<form class="numf" id="numf"><input id="numin" inputmode="decimal" autocomplete="off" aria-label="Odpověď">${q.u?`<span class="unit">${q.u}</span>`:''}</form>`;
+ if(q.k==='grid')ans=gridHTML(q);
  if(q.k==='order')ans=`<div class="ord">${q.it.map((o,j)=>`<button class="oi" data-act="ord" data-j="${j}">${nb(o.t)}</button>`).join('')}</div><ol class="picked" id="picked"></ol>`;
  card.innerHTML=`<div class="qhead"><h2>${title()}</h2>${Q.mode==='boss'?'<span class="timer" id="timer">15:00</span>':''}<button class="btn" data-act="close">Zavřít</button></div>
  ${Q.mode==='boss'?'<div class="storm" aria-hidden="true"><div class="sky" id="sky"><svg class="cl" viewBox="0 0 46 32"><path d="M10 26a8 8 0 0 1 2-15 11 11 0 0 1 21 2 7 7 0 0 1 2 13z" fill="#4a626b" stroke="#18323a" stroke-width="2"/><path d="M24 22l-4 7h4l-2 4 7-8h-4l2-3z" fill="#e8b62c"/></svg></div><svg class="gy" viewBox="0 0 30 24"><path d="M3 10L15 3l12 7z" fill="#ff6a3d" stroke="#18323a" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v9M12 11v9M18 11v9M24 11v9" stroke="#18323a" stroke-width="2.2"/><path d="M3 21h24" stroke="#18323a" stroke-width="2.2" stroke-linecap="round"/></svg></div>':''}<div class="dots" aria-label="Úloha ${Q.i+1} z ${Q.qs.length}">${dots}</div>
  <p class="note">Úloha ${Q.i+1} z ${Q.qs.length}${Q.mode==='hunt'?' · '+islById(q.isl).name:''}</p>
- <div class="qt">${nb(q.t)}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}${ans}
+ <div class="qt">${nb(q.t)}</div>${q.cube?`<div class="fig3"><div class="fig">${q.fig}</div><div class="c3d"><canvas id="c3d" aria-label="Stavba ve 3D, otáčej prstem"></canvas><span class="note">Otáčej stavbou prstem</span></div></div>`:q.fig?`<div class="fig">${q.fig}</div>`:''}${ans}
  <div id="hintBox"></div><div id="fb"></div>
  <div class="acts" id="acts"><button class="btn pri" data-act="submit" id="sub" ${q.k==='num'?'':'disabled'}>Odeslat</button>${Q.mode!=='boss'?'<button class="btn" data-act="hint">Nápověda</button>':''}${q.k==='order'?'<button class="btn" data-act="ordreset">Znovu</button>':''}</div>`;
  if(Q.mode==='boss')tick();
+ if(q.cube)C3D.mount(q.cube);
  NP.mountMain();const inp=document.getElementById('numin');if(inp){if(!NP.touch())inp.focus();document.getElementById('numf').addEventListener('submit',e=>{e.preventDefault();submit()})}}
-function answerText(q){if(q.k==='num')return`${nf(q.a)}${q.u?' '+q.u:''}`;if(q.k==='mc')return q.ch[q.a];return q.a.map(i=>q.it.find(o=>o.i===i).t).join(' → ')}
+function answerText(q){if(q.k==='grid')return q.g.mode==='sym'?'zeleně označené čtverečky':'například zeleně označený obrazec';if(q.k==='num')return`${nf(q.a)}${q.u?' '+q.u:''}`;if(q.k==='mc')return q.ch[q.a];return q.a.map(i=>q.it.find(o=>o.i===i).t).join(' → ')}
 function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  if(q.k==='num'){const v=document.getElementById('numin').value.trim().replace(/\s/g,'').replace(',','.');if(v==='')return;ok=Math.abs(parseFloat(v)-q.a)<1e-9}
  if(q.k==='mc'){if(Q.sel===null)return;ok=Q.sel===q.a}
  if(q.k==='order'){if(Q.ord.length<q.it.length)return;ok=Q.ord.every((v,i)=>v===i)}
+ if(q.k==='grid'){const c=gridMine();if(!c.length)return;ok=gridOk(q,c)}
  const subEl=document.getElementById('sub');
  if(!ok&&Q.mode!=='boss'&&!Q.try&&!(q.k==='mc'&&q.ch.length<=2)){Q.try=1;FX.snd.bad();
   if(q.k==='mc'){const w=document.querySelectorAll('.ch')[Q.sel];if(w){w.classList.remove('sel');w.classList.add('wrong');w.disabled=true;FX.shake(w)}Q.sel=null;subEl.disabled=true}
   if(q.k==='num'){const inp=document.getElementById('numin');Q.firstAns=inp.value;inp.value='';FX.shake(document.getElementById('numf'))}
+  if(q.k==='grid')FX.shake(document.getElementById('gq'));
   if(q.k==='order'){Q.ord=[];document.getElementById('picked').innerHTML='';document.querySelectorAll('.oi').forEach(x=>x.classList.remove('used'));subEl.disabled=true;FX.shake(document.querySelector('.ord'))}
   if(!Q.hint&&q.h)document.getElementById('hintBox').innerHTML=`<div class="hint"><b>Nápověda:</b> ${nb(q.h)}</div>`;Q.hint=true;
   document.querySelectorAll('#acts [data-act=hint]').forEach(x=>x.remove());
-  document.getElementById('fb').innerHTML=`<div class="fb try" role="status"><span class="fbava" aria-hidden="true">${AVA('think')}</span><h3>${FX.icon(false)}Skoro! Zkus to ještě jednou</h3><p>${q.k==='num'?`Odpověď ${nb(Q.firstAns)} nesedí. `:q.k==='mc'?'Tahle možnost to není. ':'Pořadí nesedí. '}${q.h?'Pomůže ti nápověda.':'Přečti si úlohu ještě jednou.'} Za správnou odpověď na druhý pokus je půl bodu.</p></div>`;
+  document.getElementById('fb').innerHTML=`<div class="fb try" role="status"><span class="fbava" aria-hidden="true">${AVA('think')}</span><h3>${FX.icon(false)}Skoro! Zkus to ještě jednou</h3><p>${q.k==='num'?`Odpověď ${nb(Q.firstAns)} nesedí. `:q.k==='mc'?'Tahle možnost to není. ':q.k==='grid'?(q.g.mode==='ap'?gridWhy(q):'Obrazec ještě není souměrný. '):'Pořadí nesedí. '}${q.h?'Pomůže ti nápověda.':'Přečti si úlohu ještě jednou.'} Za správnou odpověď na druhý pokus je půl bodu.</p></div>`;
   return}
  const second=!!Q.try;
  Q.done=true;const r=ok?(Q.hint||second?.5:1):0;Q.res[Q.i]=r;
@@ -981,10 +1002,10 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  const gain=ok?(r===1?10:5):3;Q.xp+=gain;if(r===1){Q.combo++;Q.first++}else Q.combo=0;save();
  if(Q.mode==='boss'){FX.snd.tap();next();return}
  if(ok){if(r===1)FX.snd.ok(Q.combo-1);else FX.snd.half();if(Q.combo>=3){const dd=document.querySelector('.dots'),cb=Q.combo;setTimeout(()=>FX.float(dd,cb+' v řadě!','combo'),300)}}
- else{FX.snd.bad();FX.shake(q.k==='num'?document.getElementById('numf'):q.k==='mc'?document.querySelectorAll('.ch')[Q.sel]:document.getElementById('picked'))}
+ else{FX.snd.bad();FX.shake(q.k==='num'?document.getElementById('numf'):q.k==='mc'?document.querySelectorAll('.ch')[Q.sel]:q.k==='grid'?document.getElementById('gq'):document.getElementById('picked'))}
  const dot=document.querySelectorAll('.dots i')[Q.i];if(dot){dot.classList.add(r>0?'ok':'bad');FX.pop(dot)}
  if(q.k==='mc')document.querySelectorAll('.ch').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('right');else if(i===Q.sel)b.classList.add('wrong')});
- document.querySelectorAll('.oi,#numin').forEach(b=>b.disabled=true);NP.remove();
+ document.querySelectorAll('.oi,#numin,#gq .gc').forEach(b=>b.disabled=true);if(q.k==='grid'&&!ok)gridShowSol(q);NP.remove();
  const head=ok?(second?'Napodruhé správně!':Q.hint?'Správně, s nápovědou':'Správně!'):'Tentokrát ne';
  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" role="status"><span class="fbava" aria-hidden="true">${AVA(ok?'happy':'oops')}</span><h3>${FX.icon(ok)}${head}</h3>${ok?'':`<p>Správná odpověď: <b>${nb(answerText(q))}</b></p>`}<p><b>Postup:</b> ${nb(q.s)}</p>${ok||Q.mode==='hunt'?'':'<p class="note">Úloha jde do Lovce chyb a vrátí se zítra.</p>'}</div>`;
  if(ok)FX.float(document.querySelector('#fb .fb h3'),'+'+gain+' XP');
@@ -1098,7 +1119,7 @@ document.addEventListener('input',e=>{if(MQ&&e.target.classList&&e.target.classL
 /* ---------- události ---------- */
 let resetArmed=false;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
- if(a==='isl')start('isl',b.dataset.id);
+ if(a==='isl'){const id=b.dataset.id;sailTo(id,()=>start('isl',id))}
  else if(a==='boss')start('boss');
  else if(a==='hunt'){if(due().length)start('hunt')}
  else if(a==='close')close();
@@ -1301,6 +1322,61 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 (()=>{const f=document.getElementById('avaFile');if(f)f.addEventListener('change',e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>avaCrop(im);im.src=r.result};r.readAsDataURL(fl);e.target.value=''})})();
 refreshAvatars();
 
+
+/* ---------- 3D stavby z krychlí ---------- */
+const C3D={st:null,
+ mount(H){const cv=document.getElementById('c3d');if(!cv||!H)return;const st={H,yaw:-0.6,pitch:0.55,cv};C3D.st=st;
+  const cubes=[];H.forEach((row,i)=>row.forEach((h,j)=>{for(let k=0;k<h;k++)cubes.push([j,k,i])}));st.cubes=cubes;st.set=new Set(cubes.map(c=>c.join(',')));
+  const r=H.length,c=H[0].length,mx=Math.max(...H.flat());st.cx=c/2;st.cy=mx/2;st.cz=r/2;st.rad=Math.hypot(c,mx,r)/2+.3;
+  let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:st.yaw,pitch:st.pitch};cv.setPointerCapture(e.pointerId);st.auto=false});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;st.yaw=drag.yaw+(e.clientX-drag.x)*.012;st.pitch=Math.max(.05,Math.min(1.45,drag.pitch+(e.clientY-drag.y)*.01));C3D.draw()});
+  const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  C3D.draw();
+  let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  if(!rm){st.auto=true;const t0=performance.now(),y0=st.yaw;const spin=t=>{if(!st.auto||C3D.st!==st||!document.body.contains(cv))return;const k=Math.min(1,(t-t0)/1400);st.yaw=y0+Math.sin(k*Math.PI)*.5;C3D.draw();if(k<1)requestAnimationFrame(spin)};requestAnimationFrame(spin)}},
+ draw(){const st=C3D.st;if(!st)return;const cv=st.cv,dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth||320,Hh=cv.clientHeight||260;cv.width=W*dpr;cv.height=Hh*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,Hh);
+  const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch),sc=Math.min(W,Hh)/(2*st.rad)*.92;
+  const P=(X,Y,Z)=>{X-=st.cx;Y-=st.cy;Z-=st.cz;const x1=X*cy-Z*sy,z1=X*sy+Z*cy;const y2=Y*cp-z1*sp,z2=Y*sp+z1*cp;return[W/2+x1*sc,Hh/2-y2*sc,z2]};
+  const view=[0,0,0];{// direction to viewer in world space
+   view[0]=sy*cp;view[1]=sp;view[2]=cy*cp;}
+  const F=[[[1,0,0],[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],'#ffb08a'],[[-1,0,0],[[0,0,0],[0,0,1],[0,1,1],[0,1,0]],'#ffb08a'],[[0,1,0],[[0,1,0],[0,1,1],[1,1,1],[1,1,0]],'#ffd9c2'],[[0,-1,0],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],'#d9774f'],[[0,0,1],[[0,0,1],[1,0,1],[1,1,1],[0,1,1]],'#ff8f62'],[[0,0,-1],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]],'#ff8f62']];
+  const faces=[];
+  // ground grid
+  const r=st.H.length,c=st.H[0].length;x.strokeStyle='rgba(24,50,58,.18)';x.lineWidth=1;
+  for(let i=0;i<=r;i++){const a=P(0,0,i),b=P(c,0,i);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+  for(let j=0;j<=c;j++){const a=P(j,0,0),b=P(j,0,r);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+  const fr=P(c/2,0,r+.15),fr2=P(c/2,0,r+.9);x.strokeStyle='#ff6a3d';x.lineWidth=3;x.beginPath();x.moveTo(fr2[0],fr2[1]);x.lineTo(fr[0],fr[1]);x.stroke();
+  for(const [X,Y,Z] of st.cubes)for(const [n,vs,col] of F){if(st.set.has([X+n[0],Y+n[1],Z+n[2]].join(',')))continue;
+   // world z axis: rows go toward viewer as Z grows; flip so row 0 is far
+   const dot=n[0]*view[0]+n[1]*view[1]+n[2]*view[2];if(dot<=0)continue;
+   const pts=vs.map(v=>P(X+v[0],Y+v[1],Z+v[2]));const d=pts.reduce((a,p)=>a+p[2],0)/4;faces.push({pts,d,col,l:.75+.25*dot})}
+  faces.sort((a,b)=>a.d-b.d);
+  for(const f of faces){x.beginPath();f.pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=f.col;x.fill();x.strokeStyle='#2a3a40';x.lineWidth=1.6;x.lineJoin='round';x.stroke()}}};
+window.addEventListener('resize',()=>{if(C3D.st&&document.body.contains(C3D.st.cv))C3D.draw()});
+/* ---------- úlohy na čtverečkované síti ---------- */
+function gridPerim(cells,w){let p=0;const S=new Set(cells);for(const i of cells){const x=i%w,y=Math.floor(i/w);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||!S.has(ny*w+nx))p++}}return p}
+function gridConn(cells,w){if(!cells.length)return false;const S=new Set(cells),seen=new Set([cells[0]]),st=[cells[0]];while(st.length){const i=st.pop(),x=i%w;for(const j of[i-w,i+w,x>0?i-1:-1,x<w-1?i+1:-1])if(S.has(j)&&!seen.has(j)){seen.add(j);st.push(j)}}return seen.size===S.size}
+function growShape(w,h,n,x0,x1){for(let t=0;t<200;t++){const sx=R(x0,x1),sy=R(0,h-1);const S=new Set([sy*w+sx]);let g=0;while(S.size<n&&g<400){g++;const a=[...S][R(0,S.size-1)],x=a%w,y=Math.floor(a/w);const[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]);const nx=x+dx,ny=y+dy;if(nx<x0||nx>x1||ny<0||ny>=h)continue;S.add(ny*w+nx)}if(S.size===n)return[...S]}return null}
+function gridGen(){const v=R(1,2);
+ if(v===1){const w=8,h=6,ax=4;let L;do{L=growShape(w,h,R(5,9),0,ax-1)}while(!L||!L.some(i=>i%w===ax-1));const tgt=L.map(i=>{const y=Math.floor(i/w),x=i%w;return y*w+(2*ax-1-x)});
+  return{k:'grid',g:{w,h,axis:ax,fixed:L,sol:tgt,mode:'sym'},t:'Doplň obrazec tak, aby byl souměrný podle červené osy. Klepni na čtverečky, které chceš vybarvit.',h:'Každý vybarvený čtvereček má svůj obraz na druhé straně osy – stejně daleko od osy, ve stejném řádku.',s:`Na pravou stranu patří ${tgt.length} čtverečků – zrcadlový obraz levé strany.`}}
+ const w=8,h=6;let sh,n,p;do{n=R(5,9);sh=growShape(w,h,n,0,w-1)}while(!sh);p=gridPerim(sh,w);
+ return{k:'grid',g:{w,h,n,p,sol:sh,mode:'ap'},t:`Strana čtverečku měří 1 cm. Vybarvi jeden souvislý obrazec, který má obsah ${n} cm² a obvod ${p} cm.`,h:`Obsah = počet čtverečků (${n}). Obvod spočítáš, když obejdeš okraj obrazce a počítáš hrany. Čím víc je obrazec „rozvětvený“, tím má větší obvod.`,s:`Vyhovuje každý souvislý obrazec z ${n} čtverečků s obvodem ${p} cm, třeba ten zeleně označený.`}}
+function gridOk(q,cells){const g=q.g;if(g.mode==='sym'){const want=new Set(g.sol);const mine=cells.filter(i=>!g.fixed.includes(i));return mine.length===want.size&&mine.every(i=>want.has(i))}
+ return cells.length===g.n&&gridConn(cells,g.w)&&gridPerim(cells,g.w)===g.p}
+function gridHTML(q){const g=q.g;let h='';for(let i=0;i<g.w*g.h;i++){const fx=g.mode==='sym'&&g.fixed.includes(i);h+=`<button class="gc${fx?' fx':''}${g.mode==='sym'&&i%g.w===g.axis?' ax':''}" data-act="gcell" data-i="${i}"${fx?' disabled aria-label="pevný"':` aria-label="řádek ${Math.floor(i/g.w)+1}, sloupec ${i%g.w+1}"`}></button>`}
+ return`<div class="gq${g.mode==='sym'?' sym':''}" id="gq" style="--gw:${g.w}">${h}</div>${g.mode==='ap'?'<p class="note gstat" id="gstat">Vybarveno: 0 čtverečků · obvod 0 cm</p>':''}`}
+function gridMine(){return[...document.querySelectorAll('#gq .gc.on:not(.fx)')].map(b=>+b.dataset.i)}
+function gridUpd(){const q=Q&&Q.qs[Q.i];if(!q||q.k!=='grid')return;const c=gridMine();const sub=document.getElementById('sub');if(sub)sub.disabled=!c.length;const gs=document.getElementById('gstat');if(gs)gs.textContent=`Vybarveno: ${c.length} ${c.length===1?'čtvereček':c.length>1&&c.length<5?'čtverečky':'čtverečků'} · obvod ${c.length?gridPerim(c,q.g.w):0} cm${c.length&&!gridConn(c,q.g.w)?' · obrazec není souvislý':''}`}
+function gridShowSol(q){q.g.sol.forEach(i=>{const b=document.querySelector(`#gq .gc[data-i="${i}"]`);if(b)b.classList.add('sol')})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=gcell]');if(!b||!Q||Q.done||b.disabled)return;b.classList.toggle('on');FX.snd.tap();gridUpd()});
+/* ---------- loďka dopluje k ostrovu ---------- */
+function sailTo(id,cb){const sea=document.querySelector('.sea'),ship=sea&&sea.querySelector('.ship'),el=sea&&sea.querySelector(`.isl[data-id="${id}"]`);let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ if(!ship||!el||rm||S.lastIsl===id){cb();return}
+ dlg.classList.remove('open');document.body.style.overflow='';
+ const go=()=>{const sr=sea.getBoundingClientRect(),r=el.getBoundingClientRect();ship.classList.add('docked','sailing');ship.style.right='auto';ship.style.left=Math.min(sr.width-100,Math.max(0,r.right-sr.left-58))+'px';ship.style.top=(r.top-sr.top-44)+'px';FX.snd.tap();setTimeout(()=>{ship.classList.remove('sailing');FX.burst(el,10);cb()},950)};
+ const r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40){el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(go,450)}else go()}
+function gridWhy(q){const c=gridMine(),g=q.g,P=gridPerim(c,g.w);const m=[];if(c.length!==g.n)m.push(`Máš ${c.length} čtverečků, má jich být ${g.n}.`);if(!gridConn(c,g.w))m.push('Obrazec není souvislý.');if(P!==g.p)m.push(`Obvod je ${P} cm, má být ${g.p} cm.`);return m.join(' ')+' '}
 
 renderAll();
 
