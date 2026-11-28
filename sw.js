@@ -1,4 +1,4 @@
-const CACHE='gympl-v19';
+const CACHE='gympl-v20';
 const FILES=[
   './',
   './index.html',

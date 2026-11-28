@@ -1101,7 +1101,7 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  if(ok)FX.float(document.querySelector('#fb .fb h3'),'+'+gain+' XP');
  document.getElementById('acts').innerHTML=`<button class="btn pri" data-act="next" id="nextBtn">${Q.i+1<Q.qs.length?'Další úloha':'Výsledek'}</button>`;if(!NP.touch())document.getElementById('nextBtn').focus();if(Q.mode==='duel')duelHit(r)}
 function next(){document.querySelectorAll('.fx-float').forEach(x=>x.remove());if(modeNext())return;Q.i++;if(Q.i>=Q.qs.length)finish();else view()}
-function finish(){clearInterval(timer);if(Q.mode==='duel')return duelFinish();if(Q.mode==='pvp')return pvpFinish();const n=Q.qs.length,ok=Q.res.reduce((a,b)=>a+(b>0?1:0),0),sec=Math.round((Date.now()-Q.t0)/1000);
+function finish(){clearInterval(timer);if(Q.mode==='duel')return duelFinish();if(Q.mode==='pvp')return pvpFinish();try{logRound()}catch(e){}const n=Q.qs.length,ok=Q.res.reduce((a,b)=>a+(b>0?1:0),0),sec=Math.round((Date.now()-Q.t0)/1000);
  S.best=S.best||{};const pb=Q.mode==='isl'?S.best[Q.id]:null,pbNew=Q.mode==='isl'&&Q.first>(pb?pb.first:0);if(pbNew)S.best[Q.id]={first:Q.first,d:td()};const pbShow=pbNew&&!!pb;const bossRec=Q.mode==='boss'&&S.boss.length>0&&ok>Math.max(...S.boss.map(b=>b.ok));
  Q.xp+=Q.mode==='boss'?50:20;S.xp+=Q.xp;S.days[td()]=(S.days[td()]||0)+1;
  if(Q.mode==='boss'){Q.ghostBeat=ghostSave(ok,sec);S.boss.push({d:td(),ok,n,sec});if(S.boss.length>60)S.boss.shift()}save();
@@ -1152,7 +1152,7 @@ function rdEval(){const b=RD.b;const miss=b.qs.filter((q,i)=>{const A=RD.ans[i];
  if(miss&&!RD.ack){RD.ack=true;document.getElementById('rdWarn').textContent=`${miss} úloh není vyplněných. Klikni znovu na Vyhodnotit, nebo je dodělej.`;return}
  RD.res=b.qs.map((q,i)=>scoreQ(q,RD.ans[i]));RD.tot=RD.res.reduce((a,c)=>a+c,0);RD.done=true;const max=b.qs.reduce((x,q)=>x+q.pts,0);
  b.qs.forEach((q,i)=>{const o=isl(q.isl);o.n++;o.last.push(RD.res[i]/q.pts);if(o.last.length>20)o.last.shift()});
- RD.xp=10+RD.tot*2;RD.bk=RD.tot;addBricks('zaliv',RD.bk);S.xp+=RD.xp;S.days[td()]=(S.days[td()]||0)+1;(S.reads[b.id]=S.reads[b.id]||[]).push({d:td(),pts:RD.tot,max});if(S.reads[b.id].length>10)S.reads[b.id].shift();save();rdView();renderAll()}
+ RD.xp=10+RD.tot*2;try{logEvent({mode:'cteni',text:b.id,pts:RD.tot,max})}catch(e){}RD.bk=RD.tot;addBricks('zaliv',RD.bk);S.xp+=RD.xp;S.days[td()]=(S.days[td()]||0)+1;(S.reads[b.id]=S.reads[b.id]||[]).push({d:td(),pts:RD.tot,max});if(S.reads[b.id].length>10)S.reads[b.id].shift();save();rdView();renderAll()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||!RD||RD.done)return;const a=t.dataset.act,i=+t.dataset.q;if(!['rmc','ryn','rtk','rord','rordx'].includes(a))return;
  if(a==='rmc')RD.ans[i]=+t.dataset.j;
  if(a==='ryn')RD.ans[i][+t.dataset.j]=+t.dataset.v;
@@ -1197,7 +1197,7 @@ let mtT=0;function mtTick(){clearTimeout(mtT);if(!MQ||MQ.done||MQ.lv!==3)return;
 function mtEval(){const {sc,lv}=MQ;const miss=MQ.ans.filter(a=>a===null||a==='').length;if(miss&&!MQ.ack){MQ.ack=true;document.getElementById('mtWarn').textContent=`${miss} otázek nemá odpověď. Klikni znovu na Vyhodnotit, nebo je doplň.`;return}
  MQ.ok=sc.qs.map((q,i)=>{const A=MQ.ans[i];if(q.k==='num'){const v=parseFloat(String(A||'').replace(/\s/g,'').replace(',','.'));return Math.abs(v-q.a)<1e-9}return A===q.a});
  MQ.res=sc.qs.map((q,i)=>{if(!MQ.ok[i])return 0;const g=MQ.g[i];if(g>=3)return 0;if(g===2)return .5;return 1});
- MQ.done=true;clearTimeout(mtT);const sum=MQ.res.reduce((a,b)=>a+b,0),pct=sum/sc.qs.length;MQ.bk=MQ.res.reduce((a,r)=>a+(r===1?2:r>0?1:0),0);addBricks('majak',MQ.bk);
+ MQ.done=true;clearTimeout(mtT);const sum=MQ.res.reduce((a,b)=>a+b,0),pct=sum/sc.qs.length;try{logEvent({mode:'majak',isl:sc.isl,lv,n:sc.qs.length,ok:MQ.res.filter(r=>r>0).length,sum})}catch(e){}MQ.bk=MQ.res.reduce((a,r)=>a+(r===1?2:r>0?1:0),0);addBricks('majak',MQ.bk);
  const o=isl(sc.isl);sc.qs.forEach((q,i)=>{o.n++;o.last.push(MQ.res[i]);if(o.last.length>20)o.last.shift()});
  sc.qs.forEach((q,i)=>{if(!MQ.ok[i]){}});
  MQ.xp=Math.round(10+sum*10*(lv===3?2:lv===2?1.5:1));S.xp+=MQ.xp;S.days[td()]=(S.days[td()]||0)+1;
@@ -1488,7 +1488,7 @@ function duelHUD(){return`<div class="duel" id="duel"><div class="side me"><span
 function duelHit(r){const cp=document.getElementById('dcap');if(r>0){const d=r===1?1:.5;Q.hp=Math.max(0,Q.hp-d);const hi=document.getElementById('hpi');if(hi)hi.style.width=Q.hp/Q.hp0*100+'%';const ht=document.getElementById('hpt');if(ht)ht.textContent=`${nf(Q.hp)} / ${Q.hp0}`;if(cp){cp.innerHTML=captSVG(Q.id,'hit');FX.shake(cp);FX.float(cp,'−'+nf(d),'combo dmg')}}
  else{Q.hearts=Math.max(0,Q.hearts-1);const h=document.getElementById('hearts');if(h){h.innerHTML=[0,1,2].map(i=>heartSVG(i<Q.hearts)).join('');FX.shake(h)}}
  const nb_=document.getElementById('nextBtn');if(nb_&&(Q.hp<=0||Q.hearts<=0))nb_.textContent='Výsledek souboje'}
-function duelFinish(){const win=Q.hp<=0,id=Q.id,lv=Q.lv;let xp=win?30*lv:10;Q.xp+=xp;S.xp+=Q.xp;S.days[td()]=(S.days[td()]||0)+1;let bonus=0;
+function duelFinish(){const win=Q.hp<=0,id=Q.id,lv=Q.lv;try{logRound({win,lv,hp:Q.hp,hearts:Q.hearts})}catch(e){}let xp=win?30*lv:10;Q.xp+=xp;S.xp+=Q.xp;S.days[td()]=(S.days[td()]||0)+1;let bonus=0;
  if(win){S.duel=S.duel||{};S.duel[id]=Math.max(S.duel[id]||0,lv);bonus=5*lv;addBricks(id,bonus)}save();
  card.innerHTML=`<div class="res duelres"><span class="dcap big${win?' down':''}">${captSVG(id,win?'lost':'')}</span><h2>${win?`Porazil jsi kapitána!`:`${CAPT[id][0]} tentokrát vyhrál`}</h2><p class="medal-new">${win?(lv<3?`Odemkl jsi úroveň ${lv+1}.`:'Zvládl jsi nejtěžší úroveň!'):`Kapitánovi zbývalo ${nf(Q.hp)} z ${Q.hp0} síly.`}</p><p>${win?`+${bonus} dílků do modelu ${MODELS[id].n} · `:''}+${Q.xp} XP</p><p class="note">${lv===1?'Úroveň 1: nápověda i druhý pokus povoleny.':lv===2?'Úroveň 2: bez nápovědy, druhý pokus povolen.':'Úroveň 3: bez nápovědy a bez druhého pokusu – jako u testu.'}</p>
  <div class="acts" style="justify-content:center"><button class="btn pri" data-act="duel" data-id="${id}">${win?(lv<3?'Další úroveň':'Znovu'):'Zkusit znovu'}</button><button class="btn" data-act="close">Zpět na mapu</button></div></div>`;
@@ -1512,7 +1512,7 @@ let pvT=0;
 function pvpHUD(){const p=Q.P[Q.pl];return`<div class="pvhud"><b>${p.name}</b> · úloha ${Q.i+1} z ${Q.qs.length}${p.lim?`<span class="pvbar"><i id="pvi"></i></span><span id="pvs">${p.lim} s</span>`:''}</div>`}
 function pvpTick(){clearInterval(pvT);const p=Q.P[Q.pl];Q.qt0=Date.now();if(!p.lim)return;pvT=setInterval(()=>{if(!Q||Q.mode!=='pvp'||Q.done){clearInterval(pvT);return}const left=p.lim-(Date.now()-Q.qt0)/1000;const i=document.getElementById('pvi');if(i)i.style.width=Math.max(0,left/p.lim*100)+'%';const s=document.getElementById('pvs');if(s)s.textContent=Math.max(0,Math.ceil(left))+' s';if(left<=0){clearInterval(pvT);Q.res[Q.i]=0;Q.P[Q.pl].t[Q.i]=p.lim;Q.done=true;FX.snd.bad();next()}},200)}
 function pvpPts(p,i){return p.res[i]>0?10+Math.max(0,5-Math.floor((p.t[i]||99)/6)):0}
-function pvpFinish(){clearInterval(pvT);const [A,B]=Q.P;const sa=A.res.reduce((x,_,i)=>x+pvpPts(A,i),0),sb=B.res.reduce((x,_,i)=>x+pvpPts(B,i),0);
+function pvpFinish(){clearInterval(pvT);const [A,B]=Q.P;const sa=A.res.reduce((x,_,i)=>x+pvpPts(A,i),0),sb=B.res.reduce((x,_,i)=>x+pvpPts(B,i),0);try{logEvent({mode:'pvp',opp:B.name,me:sa,them:sb,n:Q.qs.length,ok:A.res.filter(r=>r>0).length})}catch(e){}
  S.pvp=S.pvp||[];S.pvp.push({d:td(),opp:B.name,me:sa,them:sb});if(S.pvp.length>100)S.pvp.shift();const xp=20+(sa>sb?20:0);S.xp+=xp;S.days[td()]=(S.days[td()]||0)+1;save();
  const rec=S.pvp.filter(x=>x.opp===B.name),w=rec.filter(x=>x.me>x.them).length,l=rec.filter(x=>x.me<x.them).length;
  const win=sa>sb?'Vyhrál Matoušek!':sa<sb?`Vyhrál${/a$|í$|Iva|Zuzka|Kája/.test(B.name.split(' ').pop())?'a':''} ${B.name}`:'Remíza!';
@@ -1621,6 +1621,21 @@ const SAY=(src,lbl)=>`<button class="say" data-act="say" data-src="${src}" aria-
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=say]');if(!b)return;e.stopPropagation();const el=b.dataset.src==='self'?b.parentElement:document.querySelector(b.dataset.src);if(!el)return;const q=Q&&Q.qs&&Q.qs[Q.i];const ma=q?(islById(q.isl)||{}).sub==='MA':true;TTS.say(TTS.text(el,ma),b)},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&['close','next','submit','tnext','tskip','pvready'].includes(a.dataset.act))TTS.stop()});
 TTS.init();
+
+/* ---------- záznamy pro rodiče (Google formulář) ---------- */
+const LOGCFG={url:'',entry:''};
+const LOGQ='vyprava-log-fronta';
+function logQ(){try{return JSON.parse(localStorage.getItem(LOGQ)||'[]')}catch(e){return[]}}
+function logSave(a){try{localStorage.setItem(LOGQ,JSON.stringify(a.slice(-300)))}catch(e){}}
+function logEvent(o){if(!LOGCFG.url)return;const a=logQ();a.push(Object.assign({ts:new Date().toISOString(),d:td()},o));logSave(a);logFlush()}
+let logBusy=false;
+async function logFlush(){if(!LOGCFG.url||logBusy||!navigator.onLine)return;let a=logQ();if(!a.length)return;logBusy=true;
+ try{while(a.length){const fd=new URLSearchParams();fd.append(LOGCFG.entry,JSON.stringify(a[0]));await fetch(LOGCFG.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()});a.shift();logSave(a)}}catch(e){}logBusy=false}
+window.addEventListener('online',logFlush);setTimeout(logFlush,3000);
+const plain=t=>String(t||'').replace(/<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,'$1/$2').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
+function logRound(extra){if(!Q)return;const n=Q.qs.length,ok=Q.res.reduce((a,b)=>a+(b>0?1:0),0);
+ const wrong=Q.qs.map((q,i)=>Q.res[i]===0?{isl:q.isl,t:plain(q.t)}:null).filter(Boolean).slice(0,8);
+ logEvent(Object.assign({mode:Q.mode,isl:Q.id||null,n,ok,first:Q.first||0,sec:Math.round((Date.now()-Q.t0)/1000),xp:Q.xp||0,medal:Q.mode==='isl'?medal(Q.id):null,wrong},extra||{}))}
 
 renderAll();
 
