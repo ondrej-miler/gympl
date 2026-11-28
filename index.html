@@ -199,13 +199,74 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 @keyframes fxP{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @keyframes fxMedal{0%{transform:scale(0) rotate(-25deg)}70%{transform:scale(1.12) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
 </style>
+<style id="map-css">
+/* ---- mapa souostroví ---- */
+.sea{padding-top:4px}
+.sea .ship{position:absolute;right:max(5vw,16px);top:6px;width:96px;height:56px;margin:0;z-index:3;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.sea .ship.docked{transition:left .7s cubic-bezier(.3,1.3,.5,1),top .7s cubic-bezier(.3,1.3,.5,1)}}
+.today{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:22px;padding:14px 18px;color:#fff;margin:8px 0 6px;max-width:760px}
+.today .iico{width:56px;height:56px;flex:none;background:var(--sand);border-radius:18px;padding:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 var(--sand2)}
+.today div{flex:1 1 220px;display:flex;flex-direction:column}
+.today small{font-weight:600;opacity:.85;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.today b{font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1.15}
+.today span.why{font-size:16px;color:var(--foam)}
+.today .btn{min-height:52px;font-size:18px;padding:10px 24px}
+.grid{position:relative;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:22px 18px;padding-bottom:26px}
+.grid .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.grid .route path{fill:none;stroke:rgba(255,255,255,.4);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 12}
+.isl{z-index:1;min-height:150px;padding:16px 16px 16px;gap:6px;align-self:start;align-items:flex-start;
+ background:radial-gradient(130% 100% at 28% 18%,#fff4d6 0%,var(--sand) 46%,#ebcf92 100%);
+ box-shadow:inset 0 3px 0 rgba(255,255,255,.75),inset 0 -10px 16px rgba(150,110,30,.16),0 7px 0 var(--sand2),0 16px 26px rgba(0,0,0,.22)}
+.grid .isl:nth-child(even){margin-top:28px}
+.isl .iico{width:58px;height:58px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+.isl .iico svg,.today .iico svg,.ihead .iico svg{width:100%;height:100%;display:block}
+.isl b{font-size:19px;padding-right:0}
+.isl .medal{top:12px;right:12px;width:32px;height:38px}
+.isl .bar{width:100%;margin-top:auto}
+.isl .flag{position:absolute;top:-13px;left:14px;background:var(--coral);color:#fff;font-weight:800;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;box-shadow:0 3px 0 var(--coral2)}
+.isl.rec{outline:4px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){.isl.rec{animation:recPulse 2.4s ease-in-out infinite}}
+@keyframes recPulse{50%{outline-color:rgba(255,255,255,.35)}}
+@media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.isl{min-height:136px;padding:14px}.isl b{font-size:17px}.isl .iico{width:48px;height:48px}}
+/* ---- detail ostrova ---- */
+.ihead{display:flex;gap:18px;align-items:center;margin:6px 0 14px}
+.ihead .iico{width:88px;height:88px;flex:none;background:var(--sand);border-radius:26px;padding:10px;box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 5px 0 var(--sand2)}
+.ihead p{margin:0;font-size:19px;line-height:1.45}
+.ladder{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.ladder li{display:flex;gap:12px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.04);font-size:17px}
+.ladder li.got{background:#e6f6ed;background:light-dark(#e6f6ed,#18402f)}
+.ladder .medal{position:static;width:30px;height:36px;flex:none}
+.istats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:10px}
+.istats div{background:rgba(0,0,0,.04);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
+.istats small{font-size:13px;color:var(--muted);font-weight:600}
+.istats b{font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1.2}
+.btn.big{min-height:56px;font-size:19px;padding:12px 28px}
+/* ---- záhlaví: zvládnutí ---- */
+.stat .mc{display:flex;gap:12px;align-items:center;margin-top:2px}
+.stat .mc span{display:inline-flex;align-items:center;gap:4px}
+.stat .medal{position:static;width:20px;height:24px}
+.stat .xp,.stat .fr{display:block;font-weight:600;font-size:12px;opacity:.8;margin-top:2px}
+/* ---- měkký 3D vzhled ---- */
+.btn.pri{box-shadow:0 4px 0 var(--coral2)}
+.ch,.oi{box-shadow:0 3px 0 var(--line)}
+@media (prefers-reduced-motion:no-preference){.btn.pri:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--coral2)}}
+.qt{font-size:21px}
+.rq .ch{font-size:18px}
+@media(max-width:600px){.qt{font-size:19px}}
+/* ---- bouřka ---- */
+@media(max-width:600px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats .stat:first-child{grid-column:1/-1}.stat{white-space:normal}.sndbtn{margin-top:8px}}
+.storm{position:relative;height:42px;border-radius:21px;background:linear-gradient(90deg,#cdeef4,#f2fbfc);overflow:hidden;margin:2px 0 12px;border:2px solid var(--line)}
+.storm .sky{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#33474f,#6d8a94);transition:width 1s linear}
+.storm .cl{position:absolute;right:-20px;top:3px;width:46px;height:32px}
+.storm .gy{position:absolute;right:10px;top:7px;width:30px;height:24px}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="row">
     <div>
       <h1>Výprava na Gympl</h1>
-      <p class="intro">Vyber ostrov a vyřeš 8 úloh. Chyby se vrací v&nbsp;Lovci chyb, dokud je neulovíš. Bouře u&nbsp;Gymplu je test na čas jako u&nbsp;přijímaček.</p>
+      <p class="intro">Vyber ostrov, vyřeš 8 úloh a sbírej medaile.</p>
     </div>
     <div class="stats" id="stats"></div>
     <button class="sndbtn" data-act="snd" aria-pressed="true" aria-label="Zapnout nebo vypnout zvuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="l">Zvuk</span></button>
@@ -214,6 +275,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <main>
   <section class="sea" aria-label="Mapa ostrovů">
     <svg class="ship" viewBox="0 0 120 70" aria-hidden="true"><path d="M58 6v40" stroke="#fff" stroke-width="3"/><path d="M60 8l30 30H60z" fill="#fff"/><path d="M56 12L32 38h24z" fill="#ffd9c9"/><path d="M58 6l14 5-14 4z" fill="#ff6a3d"/><path d="M18 46h84l-12 14H30z" fill="#5a3a22"/><path d="M8 64q10-6 20 0t20 0 20 0 20 0 20 0" stroke="#d9f3f6" stroke-width="3" fill="none"/></svg>
+    <div class="today" id="today"></div>
     <div class="arch"><h2>Souostroví Matematika</h2><div class="grid" id="mapMA"></div></div>
     <div class="arch"><h2>Souostroví Čeština</h2><div class="grid" id="mapCJ"></div></div>
   </section>
@@ -541,10 +603,9 @@ const MEDCOL=['none','var(--bronze)','var(--silver)','var(--gold)'];
 const medalSVG=m=>`<svg class="medal" viewBox="0 0 38 44" aria-hidden="true"><path d="M11 0h7l3 14h-7zM20 0h7l-3 14h-7z" fill="${m?'#ff6a3d':'rgba(0,0,0,.15)'}"/><circle cx="19" cy="27" r="14" fill="${MEDCOL[m]}" stroke="${m?'rgba(0,0,0,.25)':'rgba(0,0,0,.25)'}" stroke-width="2" stroke-dasharray="${m?'0':'4 3'}"/>${m?`<text x="19" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${m}</text>`:''}</svg>`;
 const MEDNAME=['bez medaile','bronz','stříbro','zlato'];
 function readCard(){const max=READ.reduce((x,b)=>x+b.qs.reduce((y,q)=>y+q.pts,0),0);let best=0,done=0;READ.forEach(b=>{const a=S.reads[b.id]||[];if(a.length){done++;best+=Math.max(...a.map(x=>x.pts))}});const m=done===READ.length?(best/max>=.9?3:best/max>=.8?2:best/max>=.6?1:0):0;return`<button class="isl" data-act="rdlist" aria-label="Čtenářský záliv, ${MEDNAME[m]}">${medalSVG(m)}<b>Čtenářský záliv</b><span class="d">${nb('Delší texty s navázanými úlohami jako v testu')}</span><span class="goal">${nb(`Hotovo ${done} z ${READ.length} textů · ${best}/${max} b.`)}</span><span class="bar" aria-hidden="true"><i style="width:${Math.round(best/max*100)}%"></i></span></button>`}
-function renderMap(){for(const sub of ['MA','ČJ']){document.getElementById(sub==='MA'?'mapMA':'mapCJ').innerHTML=(sub==='ČJ'?readCard():mtCard())+ISL.filter(x=>x.sub===sub).map(x=>{const s=stat(x.id),m=medal(x.id);
- return`<button class="isl" data-act="isl" data-id="${x.id}" aria-label="${x.name}, ${MEDNAME[m]}">${medalSVG(m)}<b>${x.name}</b><span class="d">${nb(x.d)}</span><span class="goal">${nb(goal(x.id))}</span>${(()=>{const rs=realStat(x.id);return rs?`<span class="goal"><strong>Ostré 2026: ${rs.p}/${rs.m} b.</strong></span>`:""})()}<span class="bar" aria-hidden="true"><i style="width:${Math.round(s.avg*100)}%"></i></span></button>`}).join('')}}
 function renderTop(){const L=level(),t=TITLES[Math.min(L-1,TITLES.length-1)],p=(S.xp%250)/250*100;
- document.getElementById('stats').innerHTML=`<div class="stat"><small>Hodnost</small>${t} · úroveň ${L}<div class="lvl"><i style="width:${p}%"></i></div></div><div class="stat"><small>Zkušenosti</small>${nf(S.xp)} XP</div><div class="stat"><small>Dny v řadě</small>${streak()}</div>`;
+ const mc=[0,0,0,0];ISL.forEach(x=>mc[medal(x.id)]++);const sk=streakInfo();
+ document.getElementById('stats').innerHTML=`<div class="stat"><small>Hodnost</small>${t} · úroveň ${L}<div class="lvl"><i style="width:${p}%"></i></div><small class="xp">${S.xp%250} / 250 XP do další hodnosti</small></div><div class="stat"><small>Medaile z ${ISL.length} ostrovů</small><span class="mc">${[1,2,3].map(k=>`<span title="${MEDNAME[k]}">${medalSVG(k)}${mc[k]}</span>`).join('')}</span></div><div class="stat"><small>Dny v řadě</small>${sk.n}<small class="fr">${sk.freeUsed?'Volný den tento týden využit':'1 volný den v týdnu nevadí'}</small></div>`;
  const d=due().length;document.getElementById('dueN').textContent=d;document.getElementById('dueTxt').textContent=d?'Chyby k ulovení dnes.':S.cards.length?`Dnes nic. V krabici čeká ${S.cards.length} chyb na další dny.`:'Zatím žádné chyby v krabici.';
  document.getElementById('huntBtn').disabled=!d;const b=S.boss[S.boss.length-1];document.getElementById('bossLast').textContent=b?`Poslední bouře ${b.d.split('-').reverse().map(Number).join('. ')}: ${b.ok} z ${b.n} bodů.`:'Zatím žádná bouře.'}
 function renderPar(){const rows=ISL.map(x=>{const s=stat(x.id);return`<tr><td data-l="Ostrov">${x.name}</td><td class="n" data-l="Odpovědí">${s.n}</td><td class="n" data-l="Úspěšnost">${s.cnt?Math.round(s.avg*100)+' %':'–'}</td><td data-l="Medaile">${MEDNAME[medal(x.id)]}</td><td class="n" data-l="Ostré 2026">${(()=>{const rs=realStat(x.id);return rs?rs.p+"/"+rs.m+" b.":"–"})()}</td></tr>`}).join('');
@@ -732,11 +793,11 @@ function start(mode,id){let qs=[];
  if(mode==='isl'){const seen=new Set();let g=0;while(qs.length<8&&g<80){const q=gen(id);g++;if(seen.has(q.key))continue;seen.add(q.key);qs.push(q)}}
  if(mode==='boss'){const ma=shuf(ISL.filter(x=>x.sub==='MA').map(x=>x.id)),cj=shuf(ISL.filter(x=>x.sub==='ČJ').map(x=>x.id));const ids=[...ma,...cj.slice(0,5)];qs=ids.map(gen)}
  if(mode==='hunt'){qs=shuf(due().filter(c=>c.q&&(c.q.k==='mc'?Array.isArray(c.q.ch)&&c.q.ch.length>1:c.q.k==='order'?Array.isArray(c.q.it):c.q.k==='num'))).slice(0,10).map(c=>c.q);if(!qs.length)return}
- Q={mode,id,qs,i:0,res:[],hint:false,sel:null,done:false,t0:Date.now(),xp:0,combo:0,first:0,m0:mode==='isl'?medal(id):0};
+ if(mode==='isl')S.lastIsl=id;Q={mode,id,qs,i:0,res:[],hint:false,sel:null,done:false,t0:Date.now(),xp:0,combo:0,first:0,m0:mode==='isl'?medal(id):0};
  dlg.classList.add('open');document.body.style.overflow='hidden';
  if(mode==='boss'){clearInterval(timer);timer=setInterval(tick,1000)}
  view()}
-function tick(){if(!Q||Q.mode!=='boss')return clearInterval(timer);const left=900-Math.floor((Date.now()-Q.t0)/1000);const el=document.getElementById('timer');if(el)el.textContent=`${Math.floor(Math.max(left,0)/60)}:${String(Math.max(left,0)%60).padStart(2,'0')}`;if(left<=0){while(Q.res.length<Q.qs.length)Q.res.push(0);finish()}}
+function tick(){if(!Q||Q.mode!=='boss')return clearInterval(timer);const left=900-Math.floor((Date.now()-Q.t0)/1000);const el=document.getElementById('timer');if(el)el.textContent=`${Math.floor(Math.max(left,0)/60)}:${String(Math.max(left,0)%60).padStart(2,'0')}`;{const sk=document.getElementById('sky');if(sk)sk.style.width=Math.min(100,(900-Math.max(left,0))/900*100)+'%'}if(left<=0){while(Q.res.length<Q.qs.length)Q.res.push(0);finish()}}
 function title(){return Q.mode==='boss'?'Bouře u Gymplu':Q.mode==='hunt'?'Lovec chyb':islById(Q.id).name}
 function view(){const q=Q.qs[Q.i];Q.hint=false;Q.sel=null;Q.done=false;Q.ord=[];Q.try=0;Q.firstAns='';
  const dots=Q.qs.map((_,i)=>`<i class="${i===Q.i?'cur':''} ${Q.mode!=='boss'&&Q.res[i]!==undefined?(Q.res[i]>0?'ok':'bad'):''}"></i>`).join('');
@@ -745,7 +806,7 @@ function view(){const q=Q.qs[Q.i];Q.hint=false;Q.sel=null;Q.done=false;Q.ord=[];
  if(q.k==='num')ans=`<form class="numf" id="numf"><input id="numin" inputmode="decimal" autocomplete="off" aria-label="Odpověď">${q.u?`<span class="unit">${q.u}</span>`:''}</form>`;
  if(q.k==='order')ans=`<div class="ord">${q.it.map((o,j)=>`<button class="oi" data-act="ord" data-j="${j}">${nb(o.t)}</button>`).join('')}</div><ol class="picked" id="picked"></ol>`;
  card.innerHTML=`<div class="qhead"><h2>${title()}</h2>${Q.mode==='boss'?'<span class="timer" id="timer">15:00</span>':''}<button class="btn" data-act="close">Zavřít</button></div>
- <div class="dots" aria-label="Úloha ${Q.i+1} z ${Q.qs.length}">${dots}</div>
+ ${Q.mode==='boss'?'<div class="storm" aria-hidden="true"><div class="sky" id="sky"><svg class="cl" viewBox="0 0 46 32"><path d="M10 26a8 8 0 0 1 2-15 11 11 0 0 1 21 2 7 7 0 0 1 2 13z" fill="#4a626b" stroke="#18323a" stroke-width="2"/><path d="M24 22l-4 7h4l-2 4 7-8h-4l2-3z" fill="#e8b62c"/></svg></div><svg class="gy" viewBox="0 0 30 24"><path d="M3 10L15 3l12 7z" fill="#ff6a3d" stroke="#18323a" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v9M12 11v9M18 11v9M24 11v9" stroke="#18323a" stroke-width="2.2"/><path d="M3 21h24" stroke="#18323a" stroke-width="2.2" stroke-linecap="round"/></svg></div>':''}<div class="dots" aria-label="Úloha ${Q.i+1} z ${Q.qs.length}">${dots}</div>
  <p class="note">Úloha ${Q.i+1} z ${Q.qs.length}${Q.mode==='hunt'?' · '+islById(q.isl).name:''}</p>
  <div class="qt">${nb(q.t)}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}${ans}
  <div id="hintBox"></div><div id="fb"></div>
@@ -785,16 +846,18 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  document.getElementById('acts').innerHTML=`<button class="btn pri" data-act="next" id="nextBtn">${Q.i+1<Q.qs.length?'Další úloha':'Výsledek'}</button>`;if(!NP.touch())document.getElementById('nextBtn').focus()}
 function next(){document.querySelectorAll('.fx-float').forEach(x=>x.remove());Q.i++;if(Q.i>=Q.qs.length)finish();else view()}
 function finish(){clearInterval(timer);const n=Q.qs.length,ok=Q.res.reduce((a,b)=>a+(b>0?1:0),0),sec=Math.round((Date.now()-Q.t0)/1000);
+ S.best=S.best||{};const pb=Q.mode==='isl'?S.best[Q.id]:null,pbNew=Q.mode==='isl'&&Q.first>(pb?pb.first:0);if(pbNew)S.best[Q.id]={first:Q.first,d:td()};const pbShow=pbNew&&!!pb;const bossRec=Q.mode==='boss'&&S.boss.length>0&&ok>Math.max(...S.boss.map(b=>b.ok));
  Q.xp+=Q.mode==='boss'?50:20;S.xp+=Q.xp;S.days[td()]=(S.days[td()]||0)+1;
  if(Q.mode==='boss'){S.boss.push({d:td(),ok,n,sec});if(S.boss.length>60)S.boss.shift()}save();
  const mNow=Q.mode==='isl'?medal(Q.id):0,mUp=Q.mode==='isl'&&mNow>Q.m0;
  let body='';
  if(Q.mode==='boss')body=`<ul class="rev">${Q.qs.map((q,i)=>`<li class="${Q.res[i]>0?'':'bad'}"><b>${islById(q.isl).name}:</b> ${Q.res[i]>0?'správně':'chyba – '+nb(q.s)}</li>`).join('')}</ul><p class="note">Chyby z&nbsp;bouře šly do Lovce chyb.</p>`;
  if(Q.mode==='isl'){const m=medal(Q.id);const rf=realFor(Q.id);body=`<p>Medaile ostrova: <b>${MEDNAME[m]}</b>. ${nb(goal(Q.id))}.</p>${rf.length?`<details style="text-align:left"><summary><b>Ostré úlohy tohoto typu z roku 2026 (${rf.length})</b></summary><ul>${rf.map(({t,k})=>`<li><a href="${t.ts}" target="_blank" rel="noopener">${t.code}, úloha ${k.n}</a> – ${nb(k.d)} (${k.pts} b.)</li>`).join('')}</ul><p class="note">Vyřeš je na papír a zkontroluj podle klíče na webu Cermatu.</p></details>`:''}`}
- card.innerHTML=`<div class="res"><h2>${title()}</h2><div class="big"><span class="cnt">${ok}</span> / ${n}</div>${mUp?`<div class="fx-medal">${medalSVG(mNow)}</div><p class="medal-new">Nová medaile: ${MEDNAME[mNow]}!</p>`:''}<p>+${Q.xp} XP${Q.mode!=='boss'?` · napoprvé a bez nápovědy ${Q.first} z ${n}`:''}${Q.mode==='boss'?` · čas ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:''}</p>${body}
+ card.innerHTML=`<div class="res"><h2>${title()}</h2><div class="big"><span class="cnt">${ok}</span> / ${n}</div>${mUp?`<div class="fx-medal">${medalSVG(mNow)}</div><p class="medal-new">Nová medaile: ${MEDNAME[mNow]}!</p>`:''}${pbShow?`<p class="medal-new">Osobní rekord: ${Q.first} z ${n} napoprvé!</p>`:''}${bossRec?`<p class="medal-new">Nejlepší bouře: ${ok} z ${n}!</p>`:''}<p>+${Q.xp} XP${Q.mode!=='boss'?` · napoprvé a bez nápovědy ${Q.first} z ${n}`:''}${Q.mode==='boss'?` · čas ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:''}</p>${body}
  <div class="acts" style="justify-content:center">${Q.mode==='isl'?`<button class="btn pri" data-act="again">Další výprava sem</button>`:''}<button class="btn" data-act="close">Zpět na mapu</button></div></div>`;
  FX.count(card.querySelector('.res .cnt'),ok,700);
  if(mUp){const md=card.querySelector('.fx-medal');setTimeout(()=>{md.classList.add('in');FX.snd.medal();FX.burst(md,28)},450)}
+ else if(pbShow||bossRec)setTimeout(()=>{FX.snd.medal();FX.burst(card.querySelector('.res .big'),20)},350);
  else if(Q.mode==='boss'||ok/n>=.75)setTimeout(()=>FX.snd.done(),300);
  renderAll()}
 function close(){clearInterval(timer);clearInterval(rtTimer);clearTimeout(mtT);RT=null;RD=null;MQ=null;card.classList.remove('wide');Q=null;dlg.classList.remove('open');document.body.style.overflow='';renderAll()}
@@ -894,6 +957,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='boss')start('boss');
  else if(a==='hunt'){if(due().length)start('hunt')}
  else if(a==='close')close();
+ else if(a==='islinfo')islInfo(b.dataset.id);
  else if(a==='again'){const id=Q.id;start('isl',id)}
  else if(a==='pick'&&!Q.done){FX.snd.tap();Q.sel=+b.dataset.i;document.querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b));document.getElementById('sub').disabled=false}
  else if(a==='ord'&&!Q.done){const q=Q.qs[Q.i],j=+b.dataset.j;if(b.classList.contains('used'))return;FX.snd.tap();b.classList.add('used');Q.ord.push(q.it[j].i);document.getElementById('picked').insertAdjacentHTML('beforeend',`<li>${nb(q.it[j].t)}</li>`);document.getElementById('sub').disabled=Q.ord.length<q.it.length}
@@ -921,6 +985,65 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 });
 document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('rtpt'))rtTotal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Q&&Q.mode!=='boss')close()});
+
+const IK='stroke="#18323a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+const ICON={
+cisla:`<svg viewBox="0 0 48 48"><path d="M24 32v12" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/><rect x="5" y="9" width="38" height="24" rx="6" fill="#fff" ${IK}/><text x="24" y="27.5" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="16" fill="#ff6a3d">123</text></svg>`,
+zlomky:`<svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="18" fill="#fff6d6" ${IK}/><path d="M24 25V7a18 18 0 0 1 15.6 27z" fill="#ff6a3d" ${IK}/><path d="M24 25L8.4 34" ${IK}/></svg>`,
+slovni:`<svg viewBox="0 0 48 48"><path d="M3 42l14-26 9 14 6-9 13 21z" fill="#138aa6" ${IK}/><path d="M17 16l-5 9 5-3 4 3z" fill="#fff"/><circle cx="38" cy="11" r="6" fill="#e8b62c" ${IK}/></svg>`,
+sit:`<svg viewBox="0 0 48 48"><path d="M7 42V8l34 34z" fill="#e8b62c" ${IK}/><path d="M14 35V24l11 11z" fill="#fff6d6" ${IK}/><path d="M7 14h4M7 20h4M7 26h4M7 32h4" ${IK}/></svg>`,
+krychle:`<svg viewBox="0 0 48 48"><path d="M24 5l17 9.5v19L24 43 7 33.5v-19z" fill="#138aa6" ${IK}/><path d="M24 5l17 9.5L24 24 7 14.5z" fill="#7fd0e0" ${IK}/><path d="M24 24v19" ${IK}/><path d="M24 24l17-9.5v19L24 43z" fill="#0f6e86" ${IK}/></svg>`,
+rady:`<svg viewBox="0 0 48 48"><path d="M5 17L24 6l19 11z" fill="#ff6a3d" ${IK}/><path d="M11 19v17M19.5 19v17M28.5 19v17M37 19v17" stroke="#18323a" stroke-width="3.5" stroke-linecap="round"/><rect x="5" y="36" width="38" height="6" rx="2" fill="#e7c983" ${IK}/></svg>`,
+data:`<svg viewBox="0 0 48 48"><rect x="7" y="24" width="9" height="17" rx="2" fill="#138aa6" ${IK}/><rect x="19.5" y="12" width="9" height="29" rx="2" fill="#ff6a3d" ${IK}/><rect x="32" y="19" width="9" height="22" rx="2" fill="#e8b62c" ${IK}/><path d="M4 42h40" ${IK}/></svg>`,
+iy:`<svg viewBox="0 0 48 48"><rect x="21" y="32" width="6" height="11" rx="1" fill="#5a3a22" ${IK}/><path d="M24 4l12 15h-6l9 13H9l9-13h-6z" fill="#1d7f4e" ${IK}/><circle cx="20" cy="22" r="2" fill="#7fd09f"/><circle cx="29" cy="15" r="2" fill="#7fd09f"/></svg>`,
+pravopis:`<svg viewBox="0 0 48 48"><path d="M5 41c6-3 12-3 19 0s13 3 19 0" fill="none" stroke="#138aa6" stroke-width="3" stroke-linecap="round"/><path d="M38 5c-11 2-21 12-25 26l4 4c14-4 24-14 26-25z" fill="#fff" ${IK}/><path d="M13 31l-4 8 8-4" fill="#18323a" ${IK}/><path d="M19 29l15-15" ${IK}/></svg>`,
+druhy:`<svg viewBox="0 0 48 48"><path d="M4 42V23l10-8 10 8v19z" fill="#ff6a3d" ${IK}/><path d="M24 42V15l10-8 10 8v27z" fill="#e8b62c" ${IK}/><rect x="10" y="29" width="7" height="13" fill="#fff" ${IK}/><rect x="30" y="20" width="7" height="6" fill="#fff" ${IK}/><rect x="30" y="31" width="7" height="6" fill="#fff" ${IK}/></svg>`,
+skladba:`<svg viewBox="0 0 48 48"><path d="M3 41c5-2 9-2 14 0s9 2 14 0 9-2 14 0" fill="none" stroke="#138aa6" stroke-width="3" stroke-linecap="round"/><path d="M4 18h40v6H4z" fill="#e7c983" ${IK}/><path d="M9 24v14M39 24v14" ${IK}/><path d="M9 34a15 10 0 0 1 30 0" fill="none" stroke="#18323a" stroke-width="2.5"/><path d="M14 18v-6M24 18v-6M34 18v-6M10 12h28" ${IK}/></svg>`,
+slova:`<svg viewBox="0 0 48 48"><path d="M5 9h26a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-7 6v-6H5a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z" fill="#fff" ${IK}/><path d="M43 19H37v9a5 5 0 0 1-5 5H22v2a3 3 0 0 0 3 3h11l6 5v-5h1a3 3 0 0 0 3-3V22a3 3 0 0 0-3-3z" fill="#ff6a3d" ${IK}/><path d="M9 16h18M9 21h12" ${IK}/></svg>`,
+tvary:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="#18323a" stroke-width="8" stroke-dasharray="5.5 4.3"/><circle cx="24" cy="24" r="12.5" fill="#e8b62c" ${IK}/><circle cx="24" cy="24" r="4.5" fill="#fff" ${IK}/></svg>`,
+text:`<svg viewBox="0 0 48 48"><rect x="6" y="32" width="36" height="9" rx="2" fill="#ff6a3d" ${IK}/><rect x="9" y="23" width="32" height="9" rx="2" fill="#138aa6" ${IK}/><rect x="7" y="14" width="30" height="9" rx="2" fill="#e8b62c" ${IK}/><path d="M12 36.5h20M14 27.5h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+majak:`<svg viewBox="0 0 48 48"><path d="M8 13l9 3M40 13l-9 3" stroke="#e8b62c" stroke-width="3" stroke-linecap="round"/><path d="M19 18h10l3 24H16z" fill="#fff" ${IK}/><path d="M18.3 26h11.4M17.3 34h13.4" stroke="#ff6a3d" stroke-width="4"/><path d="M18 18h12" ${IK}/><rect x="19" y="9" width="10" height="9" rx="1" fill="#e8b62c" ${IK}/><path d="M17 9l7-5 7 5z" fill="#ff6a3d" ${IK}/><path d="M12 42h24" ${IK}/></svg>`,
+zaliv:`<svg viewBox="0 0 48 48"><path d="M24 12c-5-4-12-5-19-4v26c7-1 14 0 19 4 5-4 12-5 19-4V8c-7-1-14 0-19 4z" fill="#fff" ${IK}/><path d="M24 12v26" ${IK}/><path d="M10 16c3 0 6 .5 9 2M10 22c3 0 6 .5 9 2M29 18c3-1.5 6-2 9-2M29 24c3-1.5 6-2 9-2" stroke="#138aa6" stroke-width="2" stroke-linecap="round"/><path d="M4 44c5-2.5 10-2.5 15 0s10 2.5 15 0 10-2.5 11 0" fill="none" stroke="#138aa6" stroke-width="3" stroke-linecap="round"/></svg>`
+};
+
+/* ---------- mapa, doporučení, detail ostrova ---------- */
+function weekKey(k){const d=new Date(k+'T12:00:00');const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.toISOString().slice(0,10)}
+function streakInfo(){let n=0,pend=null,freeUsed=false;const used={},cw=weekKey(td());for(let i=0;i>-800;i--){const k=td(i);if(S.days[k]){n++;if(pend&&weekKey(pend)===cw)freeUsed=true;pend=null;continue}if(i===0)continue;const w=weekKey(k);if(!used[w]){used[w]=1;pend=k;continue}break}return{n,freeUsed}}
+function rec(){const d=due().length;if(d>=3)return{act:'hunt',ico:'hunt',name:'Lovec chyb',why:`Čeká na tebe ${d} chyb k ulovení.`};
+ const last=S.lastIsl,lx=last&&islById(last),lastSub=lx?lx.sub:null;let best=null,bs=1e9;
+ for(const x of ISL){if(x.id===last)continue;const s=stat(x.id),m=medal(x.id);let sc=s.cnt<8?-1+s.cnt/8:m+s.avg*.9;if(x.sub===lastSub)sc+=.15;if(sc<bs){bs=sc;best=x}}
+ if(!best)return null;const s=stat(best.id),m=medal(best.id);
+ if(m>=2&&ISL.every(x=>medal(x.id)>=2))return{act:'boss',ico:'boss',name:'Bouře u Gymplu',why:'Všude máš aspoň stříbro. Vyzkoušej si test na čas.'};
+ return{act:'isl',id:best.id,ico:best.id,name:best.name,why:s.cnt===0?'Tady jsi ještě nebyl.':s.cnt<8?`Do první medaile chybí ${8-s.cnt} odpovědí.`:`Tady máš nejnižší úspěšnost (${Math.round(s.avg*100)} %).`}}
+const ICO_X={hunt:`<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="13" fill="#fff" stroke="#18323a" stroke-width="3"/><path d="M30 30l12 12" stroke="#18323a" stroke-width="6" stroke-linecap="round"/><path d="M14 20h12M20 14v12" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round"/></svg>`,boss:`<svg viewBox="0 0 48 48"><path d="M12 28a9 9 0 0 1 3-17 12 12 0 0 1 22 3 8 8 0 0 1 1 14z" fill="#6d8a94" stroke="#18323a" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 26l-6 9h6l-4 10 11-13h-6l4-6z" fill="#ff6a3d" stroke="#18323a" stroke-width="2" stroke-linejoin="round"/></svg>`};
+const icoFor=k=>ICON[k]||ICO_X[k]||'';
+function islBtn(id,act,name,m,pct,isRec){return`<button class="isl${isRec?' rec':''}" data-act="${act}" data-id="${id}" aria-label="${name}, ${MEDNAME[m]}${isRec?', doporučeno':''}"><span class="iico" aria-hidden="true">${icoFor(id)}</span>${medalSVG(m)}<b>${name}</b><span class="bar" aria-hidden="true"><i style="width:${Math.round(pct)}%"></i></span>${isRec?'<span class="flag">Doporučeno</span>':''}</button>`}
+function mtMedal(){const st=mtState();return st.unl>=3&&mtAvg(3)>=.8&&st.hist.filter(x=>x.lv===3).length>=5?3:st.unl>=3?2:st.unl>=2?1:0}
+function mtPct(){const h=mtState().hist.slice(-5);return h.length?h.reduce((a,b)=>a+b.pct,0)/h.length*100:0}
+function rdMedal(){const max=READ.reduce((x,b)=>x+b.qs.reduce((y,q)=>y+q.pts,0),0);let best=0,done=0;READ.forEach(b=>{const a=S.reads[b.id]||[];if(a.length){done++;best+=Math.max(...a.map(x=>x.pts))}});return{m:done===READ.length?(best/max>=.9?3:best/max>=.8?2:best/max>=.6?1:0):0,pct:best/max*100}}
+function renderMap(){const r=rec();const t=document.getElementById('today');
+ if(t)t.innerHTML=r?`<span class="iico" aria-hidden="true">${icoFor(r.ico)}</span><div><small>Dnešní kurz</small><b>${r.name}</b><span class="why">${nb(r.why)}</span></div><button class="btn pri" data-act="${r.act}"${r.id?` data-id="${r.id}"`:''}>Vyplout</button>`:'';
+ for(const sub of ['MA','ČJ']){const el=document.getElementById(sub==='MA'?'mapMA':'mapCJ');const rd=rdMedal();
+  el.innerHTML=(sub==='MA'?islBtn('majak','mtlist','Maják Úloh',mtMedal(),mtPct(),false):islBtn('zaliv','rdlist','Čtenářský záliv',rd.m,rd.pct,false))+ISL.filter(x=>x.sub===sub).map(x=>islBtn(x.id,'islinfo',x.name,medal(x.id),stat(x.id).avg*100,r&&r.act==='isl'&&r.id===x.id)).join('')}
+ requestAnimationFrame(layoutSea)}
+function layoutSea(){document.querySelectorAll('.sea .grid').forEach(g=>{const isl=[...g.querySelectorAll(':scope > .isl')];let sv=g.querySelector(':scope > .route');if(!sv){g.insertAdjacentHTML('afterbegin','<svg class="route" aria-hidden="true"><path/></svg>');sv=g.querySelector(':scope > .route')}
+  const gr=g.getBoundingClientRect();if(!gr.width)return;const pts=isl.map(e=>{const r=e.getBoundingClientRect();return[r.left-gr.left+r.width/2,r.top-gr.top+r.height/2]});let d='';
+  pts.forEach((p,i)=>{if(!i){d=`M${p[0]},${p[1]}`;return}const q=pts[i-1],mx=(q[0]+p[0])/2,my=(q[1]+p[1])/2,dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)||1,k=(i%2?1:-1)*Math.min(40,L*.18);d+=` Q${mx-dy/L*k},${my+dx/L*k} ${p[0]},${p[1]}`});sv.querySelector('path').setAttribute('d',d)});
+ const sea=document.querySelector('.sea'),ship=sea&&sea.querySelector('.ship');if(!ship)return;const el=S.lastIsl&&sea.querySelector(`.isl[data-id="${S.lastIsl}"]`);
+ if(!el){ship.classList.remove('docked');ship.style.left='';ship.style.top='';ship.style.right='';return}
+ const sr=sea.getBoundingClientRect(),r=el.getBoundingClientRect();ship.style.right='auto';ship.style.left=Math.min(sr.width-100,Math.max(0,r.right-sr.left-58))+'px';ship.style.top=(r.top-sr.top-44)+'px';requestAnimationFrame(()=>ship.classList.add('docked'))}
+let seaT=0;window.addEventListener('resize',()=>{clearTimeout(seaT);seaT=setTimeout(layoutSea,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>layoutSea());
+function islInfo(id){const x=islById(id);if(!x)return;const s=stat(id),m=medal(id),rs=realStat(id),b=(S.best||{})[id];
+ dlg.classList.add('open');document.body.style.overflow='hidden';card.classList.remove('wide');
+ const steps=[[1,'Bronz','8 odpovědí, aspoň 60 %'],[2,'Stříbro','16 odpovědí, aspoň 80 %'],[3,'Zlato','20 odpovědí, aspoň 90 % a 80 % bodů z ostrých úloh']];
+ card.innerHTML=`<div class="qhead"><h2>${x.name}</h2><button class="btn" data-act="close">Zavřít</button></div>
+ <div class="ihead"><span class="iico" aria-hidden="true">${icoFor(id)}</span><p>${nb(x.d)}</p></div>
+ <ol class="ladder">${steps.map(([k,n,t])=>`<li class="${m>=k?'got':''}">${medalSVG(m>=k?k:0)}<span><b>${n}</b> – ${nb(t)}${m>=k?' ✓':''}</span></li>`).join('')}</ol>
+ <div class="istats"><div><small>Úspěšnost</small><b>${s.cnt?Math.round(s.avg*100)+' %':'–'}</b></div><div><small>Odpovědí</small><b>${s.n}</b></div><div><small>Osobní rekord</small><b>${b?b.first+' z 8':'–'}</b></div>${rs?`<div><small>Ostré 2026</small><b>${rs.p}/${rs.m} b.</b></div>`:''}</div>
+ <p class="note">${nb(goal(id))}.</p>
+ <div class="acts"><button class="btn pri big" data-act="isl" data-id="${id}">Vyplout · 8 úloh</button></div>`;
+ const go=card.querySelector('[data-act=isl]');if(go&&!NP.touch())go.focus()}
 
 renderAll();
 
