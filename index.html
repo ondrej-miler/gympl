@@ -1588,8 +1588,7 @@ const TOURKEY='vyprava-pruvodce';let TI=-1;
 function tourStart(){if(dlg.classList.contains('open'))close();TI=0;let t=document.getElementById('tour');if(!t){document.body.insertAdjacentHTML('beforeend','<div id="tour" role="dialog" aria-modal="true" aria-label="Průvodce hrou"><div class="tmask" id="tmask"></div><div class="tbub" id="tbub"></div></div>')}tourShow()}
 function tourShow(){const [sel,txt]=TOUR[TI],el=sel&&document.querySelector(sel),m=document.getElementById('tmask'),bb=document.getElementById('tbub');
  bb.innerHTML=`<span class="tava">${AVA(TI===TOUR.length-1?'happy':'neutral')}</span><div><p>${txt}</p><div class="tnav"><small>${TI+1} / ${TOUR.length}</small>${SAY('#tbub p','Přečíst')}<button class="btn" data-act="tskip">${TI===TOUR.length-1?'Zavřít':'Přeskočit'}</button>${TI<TOUR.length-1?'<button class="btn pri" data-act="tnext">Další</button>':'<button class="btn pri" data-act="tskip">Jdu na to!</button>'}</div></div>`;
- if(FX.on&&TI>0)TTS.say(txt,bb.querySelector('.say'));
- if(el){el.scrollIntoView({block:'center'});}else window.scrollTo(0,0);
+  if(el){el.scrollIntoView({block:'center'});}else window.scrollTo(0,0);
  requestAnimationFrame(()=>{const W=innerWidth,H=innerHeight;let r=el?el.getBoundingClientRect():null;
   if(r){const p=8;m.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px;opacity:1`}else m.style.cssText=`left:${W/2}px;top:${H/2}px;width:0;height:0;opacity:1`;
   const bw=Math.min(440,W-24),bh=bb.offsetHeight||170;let top,left=Math.max(12,Math.min(W-bw-12,(r?r.left+r.width/2:W/2)-bw/2));
@@ -1603,7 +1602,7 @@ window.addEventListener('resize',()=>{if(TI>=0)tourShow()});
 
 /* ---------- hlasový doprovod ---------- */
 const TTS={v:null,ok:false,
- init(){if(!('speechSynthesis' in window))return;const pv=()=>{const vs=speechSynthesis.getVoices()||[];const v=vs.find(x=>/^cs/i.test(x.lang)&&/zuzana/i.test(x.name))||vs.find(x=>/^cs/i.test(x.lang));if(v){TTS.v=v;TTS.ok=true;document.body.classList.add('tts')}};pv();try{speechSynthesis.addEventListener('voiceschanged',pv)}catch(e){speechSynthesis.onvoiceschanged=pv}},
+ init(){if(!('speechSynthesis' in window))return;const pv=()=>{const vs=(speechSynthesis.getVoices()||[]).filter(x=>/^cs/i.test(x.lang));const sc=x=>{const id=((x.voiceURI||'')+' '+(x.name||'')).toLowerCase();return(/premium/.test(id)?4:/enhanced|vylepšen|siri/.test(id)?3:0)+(/zuzana/.test(id)?1:0)};vs.sort((a,b)=>sc(b)-sc(a));const v=vs[0];if(v){TTS.v=v;TTS.ok=true;document.body.classList.add('tts')}};pv();try{speechSynthesis.addEventListener('voiceschanged',pv)}catch(e){speechSynthesis.onvoiceschanged=pv}},
  frw(n,d){const den={2:'polovin',3:'třetin',4:'čtvrtin',5:'pětin',6:'šestin',7:'sedmin',8:'osmin',9:'devítin',10:'desetin',12:'dvanáctin',100:'setin'}[d];if(!den)return`${n} lomeno ${d}`;return n==1?`jedna ${den}a`:n==2?`dvě ${den}y`:n<5?`${n} ${den}y`:`${n} ${den}`},
  text(el,ma){const c=el.cloneNode(true);c.querySelectorAll('.say,button,svg,.fbava,.note').forEach(x=>x.remove());c.querySelectorAll('.fr').forEach(f=>{const s=f.querySelectorAll('span');f.replaceWith(' '+TTS.frw(+s[0].textContent,+s[1].textContent)+' ')});
   c.querySelectorAll('u').forEach(u=>{if(u.textContent.trim()==='?')u.replaceWith(ma?' kolik ':' … vynechané písmeno … ')});
@@ -1616,7 +1615,7 @@ const TTS={v:null,ok:false,
   t=t.replace(/(\d|\?)\s*:\s*(?=\d|\?)/g,'$1 děleno ').replace(/[×·]/g,' krát ').replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/=/g,' se rovná ').replace(/≥/g,' aspoň ').replace(/→/g,', potom ');
   t=t.replace(/\s+/g,' ').replace(/(^|\s)\?(?=\s|$)/g,'$1kolik').replace(/_/g,' … ');
   return t.replace(/\s+/g,' ').trim()},
- say(t,btn){if(!TTS.ok||!t)return;const on=btn&&btn.classList.contains('on');TTS.stop();if(on)return;const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';try{if(TTS.v)u.voice=TTS.v}catch(e){}u.rate=.95;u.pitch=1.05;if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)},
+ say(t,btn){if(!TTS.ok||!t)return;const on=btn&&btn.classList.contains('on');TTS.stop();if(on)return;const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';try{if(TTS.v)u.voice=TTS.v}catch(e){}u.rate=.9;u.pitch=1;if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)},
  stop(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.say.on').forEach(b=>b.classList.remove('on'))}};
 const SAY=(src,lbl)=>`<button class="say" data-act="say" data-src="${src}" aria-label="${lbl||'Přečíst nahlas'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=say]');if(!b)return;e.stopPropagation();const el=b.dataset.src==='self'?b.parentElement:document.querySelector(b.dataset.src);if(!el)return;const q=Q&&Q.qs&&Q.qs[Q.i];const ma=q?(islById(q.isl)||{}).sub==='MA':true;TTS.say(TTS.text(el,ma),b)},true);
