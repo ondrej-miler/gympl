@@ -342,6 +342,40 @@ details.realbox>summary .chev{margin-left:auto;font-size:34px;line-height:1;colo
 details.realbox[open]>summary .chev{transform:rotate(90deg)}
 details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;gap:10px}
 </style>
+<style id="build-css">
+/* ---- stavebnice ---- */
+.bmod{width:100%;height:auto;display:block;color:#18323a}
+.bmod .gh{fill:none;stroke:currentColor;stroke-opacity:.18;stroke-width:.7;stroke-dasharray:2 1.6}
+@media (prefers-reduced-motion:no-preference){.bmod .nb{animation:bkDrop .5s cubic-bezier(.3,1.5,.5,1) both}}
+@keyframes bkDrop{from{transform:translateY(-40px);opacity:0}60%{opacity:1}}
+.port.build{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px;min-height:0;border-radius:10px;color:var(--ink);
+ background:linear-gradient(#cdebf6,#eef8fb);box-shadow:inset 0 0 0 4px #33393b,inset 0 0 0 8px #fff,0 7px 0 #1d2c32,0 16px 26px rgba(0,0,0,.25)}
+.port.build .bprev{flex:0 1 230px;min-width:160px;padding:6px}
+.port.build .btxt{flex:1 1 260px;display:flex;flex-direction:column;gap:10px}
+.port.build h2{font-size:28px}
+@media(max-width:560px){.port.build{flex-direction:column;align-items:stretch}.port.build .bprev{flex-basis:auto}}
+.bgym{display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:linear-gradient(#cdebf6,#eef8fb);border-radius:10px;padding:18px;box-shadow:inset 0 0 0 4px #33393b;color:var(--ink)}
+.bgym .bmw{flex:1 1 300px;max-width:440px}
+.bgym>div:last-child{flex:1 1 240px}
+.bgym h3{font-size:24px;margin:0 0 6px}
+.bnum{font-family:"Baloo 2",sans-serif;font-size:20px}.bnum b{font-size:34px;color:var(--coral2)}
+.bnew{font-weight:800;color:var(--ok)}
+.bh{margin:20px 0 4px;font-size:22px}
+.bgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:10px}
+.bit{border:2px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.5);background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04))}
+.bit .bmw,.bres .bmw,.bisl .bmw{background:linear-gradient(#cdebf6,#eef8fb);border-radius:8px;color:#18323a}
+.bit .bmw{aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;padding:8px}
+.bres .bmw,.bisl .bmw{padding:6px}
+.bit .bmw svg{max-height:100%}
+.bit small{color:var(--muted);font-size:13px}
+.bit.done{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.bres{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px auto 4px;max-width:460px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px}
+.bres .bmw{width:150px}
+.bres p{margin:0;text-align:left;flex:1 1 180px}
+.bisl{display:flex;gap:16px;align-items:center;margin:0 0 12px;background:rgba(0,0,0,.04);border-radius:12px;padding:10px 14px}
+.bisl .bmw{width:110px;flex:none}
+.bisl small{display:block;color:var(--muted)}
+</style>
 </head>
 <body>
 <header class="top">
@@ -363,6 +397,7 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
     <div class="arch"><h2>Souostroví Čeština</h2><div class="grid" id="mapCJ"></div></div>
     <div class="arch"><h2>Přístav a výzvy</h2>
       <div class="ports">
+        <div class="port build"><div class="bprev" id="bPrev"></div><div class="btxt"><h2>Staveniště</h2><p id="bTxt"></p><p class="note">Za vyřešené úlohy dostáváš dílky na modely ostrovů. Za medaile roste tvůj gympl.</p><div><button class="btn pri" data-act="build">Otevřít stavbu</button></div></div></div>
         <div class="port harbor">
           <div class="phead"><div><h2>Lovec chyb</h2><div class="big" id="dueN">0</div></div><svg class="art" viewBox="0 0 128 88" aria-hidden="true"><path d="M0 70q16-8 32 0t32 0 32 0 32 0v18H0z" fill="#138aa6"/><path d="M8 44h70v8H8z" fill="#b07a45" stroke="#18323a" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 52v24M40 52v24M64 52v24" stroke="#5a3a22" stroke-width="5"/><rect x="14" y="26" width="18" height="18" rx="2" fill="#e8b62c" stroke="#18323a" stroke-width="2.5"/><rect x="34" y="32" width="14" height="12" rx="2" fill="#ff6a3d" stroke="#18323a" stroke-width="2.5"/><path d="M94 40v24" stroke="#18323a" stroke-width="2.5"/><path d="M96 42l20 20H96z" fill="#fff" stroke="#18323a" stroke-width="2" stroke-linejoin="round"/><path d="M80 64h44l-6 9H86z" fill="#ff6a3d" stroke="#18323a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="64" cy="22" r="10" fill="#fff" stroke="#18323a" stroke-width="2.5"/><path d="M71 29l9 9" stroke="#18323a" stroke-width="4" stroke-linecap="round"/></svg></div>
           <p id="dueTxt">Chyby k&nbsp;ulovení dnes.</p>
@@ -916,6 +951,7 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  if(Q.mode==='boss'){if(ok)S.bossOk[id]=(S.bossOk[id]||0)+1}
  if(Q.mode==='hunt'){const c=S.cards.find(c=>c.q.key===q.key);if(c){if(ok&&!second){c.box++;if(c.box>5){S.cards.splice(S.cards.indexOf(c),1);Q.xp+=15}else c.due=td(INT[c.box-1])}else if(ok){c.due=td(1)}else{c.box=1;c.due=td(1)}}}
  else if(!ok)addCard(q);
+ const bkN=r===1?2:r>0?1:0;if(bkN){addBricks(id,bkN);Q.bk=Q.bk||{};Q.bk[id]=(Q.bk[id]||0)+bkN}
  const gain=ok?(r===1?10:5):3;Q.xp+=gain;if(r===1){Q.combo++;Q.first++}else Q.combo=0;save();
  if(Q.mode==='boss'){FX.snd.tap();next();return}
  if(ok){if(r===1)FX.snd.ok(Q.combo-1);else FX.snd.half();if(Q.combo>=3){const dd=document.querySelector('.dots'),cb=Q.combo;setTimeout(()=>FX.float(dd,cb+' v řadě!','combo'),300)}}
@@ -932,11 +968,11 @@ function finish(){clearInterval(timer);const n=Q.qs.length,ok=Q.res.reduce((a,b)
  S.best=S.best||{};const pb=Q.mode==='isl'?S.best[Q.id]:null,pbNew=Q.mode==='isl'&&Q.first>(pb?pb.first:0);if(pbNew)S.best[Q.id]={first:Q.first,d:td()};const pbShow=pbNew&&!!pb;const bossRec=Q.mode==='boss'&&S.boss.length>0&&ok>Math.max(...S.boss.map(b=>b.ok));
  Q.xp+=Q.mode==='boss'?50:20;S.xp+=Q.xp;S.days[td()]=(S.days[td()]||0)+1;
  if(Q.mode==='boss'){S.boss.push({d:td(),ok,n,sec});if(S.boss.length>60)S.boss.shift()}save();
- const mNow=Q.mode==='isl'?medal(Q.id):0,mUp=Q.mode==='isl'&&mNow>Q.m0;
+ const brickRes=bricksResult();const mNow=Q.mode==='isl'?medal(Q.id):0,mUp=Q.mode==='isl'&&mNow>Q.m0;
  let body='';
  if(Q.mode==='boss')body=`<ul class="rev">${Q.qs.map((q,i)=>`<li class="${Q.res[i]>0?'':'bad'}"><b>${islById(q.isl).name}:</b> ${Q.res[i]>0?'správně':'chyba – '+nb(q.s)}</li>`).join('')}</ul><p class="note">Chyby z&nbsp;bouře šly do Lovce chyb.</p>`;
  if(Q.mode==='isl'){const m=medal(Q.id);const rf=realFor(Q.id);body=`<p>Medaile ostrova: <b>${MEDNAME[m]}</b>. ${nb(goal(Q.id))}.</p>${rf.length?`<details style="text-align:left"><summary><b>Ostré úlohy tohoto typu z roku 2026 (${rf.length})</b></summary><ul>${rf.map(({t,k})=>`<li><a href="${t.ts}" target="_blank" rel="noopener">${t.code}, úloha ${k.n}</a> – ${nb(k.d)} (${k.pts} b.)</li>`).join('')}</ul><p class="note">Vyřeš je na papír a zkontroluj podle klíče na webu Cermatu.</p></details>`:''}`}
- card.innerHTML=`<div class="res"><h2>${title()}</h2><div class="big"><span class="cnt">${ok}</span> / ${n}</div>${mUp?`<div class="fx-medal">${medalSVG(mNow)}</div><p class="medal-new">Nová medaile: ${MEDNAME[mNow]}!</p>`:''}${pbShow?`<p class="medal-new">Osobní rekord: ${Q.first} z ${n} napoprvé!</p>`:''}${bossRec?`<p class="medal-new">Nejlepší bouře: ${ok} z ${n}!</p>`:''}<p>+${Q.xp} XP${Q.mode!=='boss'?` · napoprvé a bez nápovědy ${Q.first} z ${n}`:''}${Q.mode==='boss'?` · čas ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:''}</p>${body}
+ card.innerHTML=`<div class="res"><h2>${title()}</h2><div class="big"><span class="cnt">${ok}</span> / ${n}</div>${mUp?`<div class="fx-medal">${medalSVG(mNow)}</div><p class="medal-new">Nová medaile: ${MEDNAME[mNow]}!</p>`:''}${pbShow?`<p class="medal-new">Osobní rekord: ${Q.first} z ${n} napoprvé!</p>`:''}${bossRec?`<p class="medal-new">Nejlepší bouře: ${ok} z ${n}!</p>`:''}${brickRes}<p>+${Q.xp} XP${Q.mode!=='boss'?` · napoprvé a bez nápovědy ${Q.first} z ${n}`:''}${Q.mode==='boss'?` · čas ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:''}</p>${body}
  <div class="acts" style="justify-content:center">${Q.mode==='isl'?`<button class="btn pri" data-act="again">Další výprava sem</button>`:''}<button class="btn" data-act="close">Zpět na mapu</button></div></div>`;
  FX.count(card.querySelector('.res .cnt'),ok,700);
  if(mUp){const md=card.querySelector('.fx-medal');setTimeout(()=>{md.classList.add('in');FX.snd.medal();FX.burst(md,28)},450)}
@@ -968,7 +1004,7 @@ function qHtml(q,i){const A=RD.ans[i],d=RD.done,r=d?RD.res[i]:null;let h=`<div c
 function rdView(){const b=RD.b,max=b.qs.reduce((x,q)=>x+q.pts,0);
  card.innerHTML=`<div class="qhead"><h2>${b.title}</h2><span class="note">${b.slot} · ${b.kind}</span><button class="btn" data-act="close">Zavřít</button></div>
  <div class="rd"><div class="rdtext"><h3>Výchozí text</h3>${rdText(b)}</div><div class="rdq">${b.qs.map(qHtml).join('')}
- ${RD.done?`<div class="res"><div class="big">${RD.tot} / ${max}</div><p>+${RD.xp} XP</p></div><div class="acts"><button class="btn pri" data-act="rdback">Další text</button><button class="btn" data-act="close">Zpět na mapu</button></div>`:`<div class="acts"><button class="btn pri" data-act="rdeval">Vyhodnotit</button></div><p class="note" id="rdWarn"></p>`}</div></div>`}
+ ${RD.done?`<div class="res"><div class="big">${RD.tot} / ${max}</div><p>+${RD.xp} XP${RD.bk?` · <b>+${RD.bk} dílků</b> do modelu Loď`:''}</p></div><div class="acts"><button class="btn pri" data-act="rdback">Další text</button><button class="btn" data-act="close">Zpět na mapu</button></div>`:`<div class="acts"><button class="btn pri" data-act="rdeval">Vyhodnotit</button></div><p class="note" id="rdWarn"></p>`}</div></div>`}
 function scoreQ(q,A){if(q.k==='mc')return A===q.a?1:0;
  if(q.k==='yn'){const c=q.it.filter(([s,v],j)=>A[j]===v).length;return c===4?2:c===3?1:0}
  const T=toks(q.p||'');
@@ -979,7 +1015,7 @@ function rdEval(){const b=RD.b;const miss=b.qs.filter((q,i)=>{const A=RD.ans[i];
  if(miss&&!RD.ack){RD.ack=true;document.getElementById('rdWarn').textContent=`${miss} úloh není vyplněných. Klikni znovu na Vyhodnotit, nebo je dodělej.`;return}
  RD.res=b.qs.map((q,i)=>scoreQ(q,RD.ans[i]));RD.tot=RD.res.reduce((a,c)=>a+c,0);RD.done=true;const max=b.qs.reduce((x,q)=>x+q.pts,0);
  b.qs.forEach((q,i)=>{const o=isl(q.isl);o.n++;o.last.push(RD.res[i]/q.pts);if(o.last.length>20)o.last.shift()});
- RD.xp=10+RD.tot*2;S.xp+=RD.xp;S.days[td()]=(S.days[td()]||0)+1;(S.reads[b.id]=S.reads[b.id]||[]).push({d:td(),pts:RD.tot,max});if(S.reads[b.id].length>10)S.reads[b.id].shift();save();rdView();renderAll()}
+ RD.xp=10+RD.tot*2;RD.bk=RD.tot;addBricks('zaliv',RD.bk);S.xp+=RD.xp;S.days[td()]=(S.days[td()]||0)+1;(S.reads[b.id]=S.reads[b.id]||[]).push({d:td(),pts:RD.tot,max});if(S.reads[b.id].length>10)S.reads[b.id].shift();save();rdView();renderAll()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||!RD||RD.done)return;const a=t.dataset.act,i=+t.dataset.q;if(!['rmc','ryn','rtk','rord','rordx'].includes(a))return;
  if(a==='rmc')RD.ans[i]=+t.dataset.j;
  if(a==='ryn')RD.ans[i][+t.dataset.j]=+t.dataset.v;
@@ -1024,13 +1060,13 @@ let mtT=0;function mtTick(){clearTimeout(mtT);if(!MQ||MQ.done||MQ.lv!==3)return;
 function mtEval(){const {sc,lv}=MQ;const miss=MQ.ans.filter(a=>a===null||a==='').length;if(miss&&!MQ.ack){MQ.ack=true;document.getElementById('mtWarn').textContent=`${miss} otázek nemá odpověď. Klikni znovu na Vyhodnotit, nebo je doplň.`;return}
  MQ.ok=sc.qs.map((q,i)=>{const A=MQ.ans[i];if(q.k==='num'){const v=parseFloat(String(A||'').replace(/\s/g,'').replace(',','.'));return Math.abs(v-q.a)<1e-9}return A===q.a});
  MQ.res=sc.qs.map((q,i)=>{if(!MQ.ok[i])return 0;const g=MQ.g[i];if(g>=3)return 0;if(g===2)return .5;return 1});
- MQ.done=true;clearTimeout(mtT);const sum=MQ.res.reduce((a,b)=>a+b,0),pct=sum/sc.qs.length;
+ MQ.done=true;clearTimeout(mtT);const sum=MQ.res.reduce((a,b)=>a+b,0),pct=sum/sc.qs.length;MQ.bk=MQ.res.reduce((a,r)=>a+(r===1?2:r>0?1:0),0);addBricks('majak',MQ.bk);
  const o=isl(sc.isl);sc.qs.forEach((q,i)=>{o.n++;o.last.push(MQ.res[i]);if(o.last.length>20)o.last.shift()});
  sc.qs.forEach((q,i)=>{if(!MQ.ok[i]){}});
  MQ.xp=Math.round(10+sum*10*(lv===3?2:lv===2?1.5:1));S.xp+=MQ.xp;S.days[td()]=(S.days[td()]||0)+1;
  const st=mtState();st.hist.push({d:td(),lv,id:MQ.id,pct:Math.round(pct*100)/100});if(st.hist.length>60)st.hist.shift();
  if(st.unl<3&&lv===st.unl&&st.hist.filter(x=>x.lv===lv).slice(-5).length>=5&&mtAvg(lv)>=.7){st.unl++;st.lv=st.unl;MQ.unlocked=true}
- save();mtView();{const bg=document.querySelector('.res .big');FX.pop(bg);if(pct>=.99){FX.snd.done();FX.burst(bg,24)}else if(pct>0)FX.snd.half();else FX.snd.bad()}if(MQ.unlocked)document.querySelector('.res').insertAdjacentHTML('beforeend',`<p><b>Odemkl jsi úroveň ${st.unl}: ${LVN[st.unl]}!</b></p>`);renderAll()}
+ save();mtView();{const bg=document.querySelector('.res .big');FX.pop(bg);if(pct>=.99){FX.snd.done();FX.burst(bg,24)}else if(pct>0)FX.snd.half();else FX.snd.bad()}if(MQ.bk)document.querySelector('.res').insertAdjacentHTML('beforeend',`<p class="bline"><b>+${MQ.bk} dílků</b> do modelu Maják</p>`);if(MQ.unlocked)document.querySelector('.res').insertAdjacentHTML('beforeend',`<p><b>Odemkl jsi úroveň ${st.unl}: ${LVN[st.unl]}!</b></p>`);renderAll()}
 document.addEventListener('input',e=>{if(MQ&&e.target.classList&&e.target.classList.contains('mtin'))MQ.ans[+e.target.dataset.q]=e.target.value});
 
 /* ---------- události ---------- */
@@ -1041,6 +1077,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='hunt'){if(due().length)start('hunt')}
  else if(a==='close')close();
  else if(a==='islinfo')islInfo(b.dataset.id);
+ else if(a==='build')buildView();
  else if(a==='again'){const id=Q.id;start('isl',id)}
  else if(a==='pick'&&!Q.done){FX.snd.tap();Q.sel=+b.dataset.i;document.querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b));document.getElementById('sub').disabled=false}
  else if(a==='ord'&&!Q.done){const q=Q.qs[Q.i],j=+b.dataset.j;if(b.classList.contains('used'))return;FX.snd.tap();b.classList.add('used');Q.ord.push(q.it[j].i);document.getElementById('picked').insertAdjacentHTML('beforeend',`<li>${nb(q.it[j].t)}</li>`);document.getElementById('sub').disabled=Q.ord.length<q.it.length}
@@ -1112,7 +1149,7 @@ function renderMap(){fogNow={set:new Set(),cleared:[]};const r=rec();const t=doc
  for(const sub of ['MA','ČJ']){const el=document.getElementById(sub==='MA'?'mapMA':'mapCJ');const rd=rdMedal();
   el.innerHTML=(sub==='MA'?islBtn('majak','mtlist','Maják Úloh',mtMedal(),mtPct(),false,fogOf('majak')):islBtn('zaliv','rdlist','Čtenářský záliv',rd.m,rd.pct,false,fogOf('zaliv')))+ISL.filter(x=>x.sub===sub).map(x=>islBtn(x.id,'islinfo',x.name,medal(x.id),stat(x.id).avg*100,r&&r.act==='isl'&&r.id===x.id,fogOf(x.id))).join('')}
  if(fogNow.cleared.length)setTimeout(()=>FX.snd.done(),250);fogPrev=fogNow.set
- requestAnimationFrame(layoutSea)}
+ renderBuildCard();requestAnimationFrame(layoutSea)}
 function layoutSea(){document.querySelectorAll('.sea .grid').forEach(g=>{const isl=[...g.querySelectorAll(':scope > .isl')];let sv=g.querySelector(':scope > .route');if(!sv){g.insertAdjacentHTML('afterbegin','<svg class="route" aria-hidden="true"><path/></svg>');sv=g.querySelector(':scope > .route')}
   const gr=g.getBoundingClientRect();if(!gr.width)return;const pts=isl.map(e=>{const r=e.getBoundingClientRect();return[r.left-gr.left+r.width/2,r.top-gr.top+r.height/2]});let d='';
   pts.forEach((p,i)=>{if(!i){d=`M${p[0]},${p[1]}`;return}const q=pts[i-1],mx=(q[0]+p[0])/2,my=(q[1]+p[1])/2,dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)||1,k=(i%2?1:-1)*Math.min(40,L*.18);d+=` Q${mx-dy/L*k},${my+dx/L*k} ${p[0]},${p[1]}`});sv.querySelector('path').setAttribute('d',d)});
@@ -1127,10 +1164,38 @@ function islInfo(id){const x=islById(id);if(!x)return;const s=stat(id),m=medal(i
  card.innerHTML=`<div class="qhead"><h2>${x.name}</h2><button class="btn" data-act="close">Zavřít</button></div>
  <div class="ihead"><span class="iico" aria-hidden="true">${icoFor(id)}</span><p>${nb(x.d)}</p></div>
  <ol class="ladder">${steps.map(([k,n,t])=>`<li class="${m>=k?'got':''}">${medalSVG(m>=k?k:0)}<span><b>${n}</b> – ${nb(t)}${m>=k?' ✓':''}</span></li>`).join('')}</ol>
+ <div class="bisl"><div class="bmw">${brickSVG(id,bricks(id))}</div><div><b>Model: ${MODELS[id].n}</b><small>${Math.min(bricks(id),cells(id).length)} / ${cells(id).length} dílků</small></div></div>
  <div class="istats"><div><small>Úspěšnost</small><b>${s.cnt?Math.round(s.avg*100)+' %':'–'}</b></div><div><small>Odpovědí</small><b>${s.n}</b></div><div><small>Osobní rekord</small><b>${b?b.first+' z 8':'–'}</b></div>${rs?`<div><small>Ostré 2026</small><b>${rs.p}/${rs.m} b.</b></div>`:''}</div>
  <p class="note">${nb(goal(id))}.</p>
  <div class="acts"><button class="btn pri big" data-act="isl" data-id="${id}">Vyplout · 8 úloh</button></div>`;
  const go=card.querySelector('[data-act=isl]');if(go&&!NP.touch())go.focus()}
+
+const MODELS={"cisla": {"n": "Počítadlo", "m": ["WWWWWWWWWWWW", "WRRRwwwwwwwW", "WwwwwwwYYYYW", "WBBwwwwwwwwW", "WwwwwwGGGGGW", "WWWWWWWWWWWW", ".W........W.", ".W........W."]}, "zlomky": {"n": "Dort", "m": [".....Y......", ".....R......", ".....H......", "..PPPPPPPP..", "..HHHHHHHH..", "..PPPPPPPP..", ".OOOOOOOOOO.", ".HHHHHHHHHH.", ".OOOOOOOOOO."]}, "slovni": {"n": "Hora s vlajkou", "m": [".....RR.....", ".....RRR....", ".....K......", "....HHH.....", "...HHSSS....", "..SSSSSsS...", ".SSsSSSSSS..", "SSSSSSsSSSSS", "GGGGGGGGGGGG"]}, "sit": {"n": "Pyramida", "m": [".....YY.....", "....YYYY....", "...YYTYYY...", "..YYYYYYTY..", ".YTYYYYYYYY.", "YYYYYYTYYYYY", "TTTTTTTTTTTT"]}, "krychle": {"n": "Kostka", "m": ["KKKKKKKK", "KRRBBYYK", "KRRBBYYK", "KGGOOHHK", "KGGOOHHK", "KBBYYRRK", "KBBYYRRK", "KKKKKKKK"]}, "rady": {"n": "Chrám", "m": [".....RR.....", "...RRRRRR...", ".RRRRRRRRRR.", "HHHHHHHHHHHH", ".H..H..H..H.", ".H..H..H..H.", ".H..H..H..H.", ".H..H..H..H.", "SSSSSSSSSSSS"]}, "data": {"n": "Graf", "m": ["..........YY", ".......RR.YY", ".......RR.YY", ".BB....RR.YY", ".BB.OO.RR.YY", ".BB.OO.RR.YY", ".BB.OO.RR.YY", "KKKKKKKKKKKK"]}, "iy": {"n": "Strom", "m": [".....gg.....", "....gGGg....", "...gGGGGg...", "..gGGgGGGg..", ".gGGGGGGgGg.", "gGGgGGGGGGGg", ".....ww.....", ".....ww.....", "...wwwwww..."]}, "pravopis": {"n": "Žabák na leknínu", "m": ["..HH....HH..", ".HKH....HKH.", ".GGGGGGGGGG.", ".GGRRRRRRGG.", ".GGGGGGGGGG.", "..gg....gg..", "gggggggggggg"]}, "druhy": {"n": "Domek", "m": [".....RR.....", "....RRRR....", "...RRRRRR...", "..RRRRRRRR..", "..HHHHHHHH..", "..HLLHHLLH..", "..HHHwwHHH..", "..HHHwwHHH..", "GGGGGGGGGGGG"]}, "skladba": {"n": "Most", "m": ["K.K.K.K.K.K.", "WWWWWWWWWWWW", "SSSSSSSSSSSS", "SSS......SSS", "SS........SS", "SS.BBBBBB.SS", "BBBBBBBBBBBB"]}, "slova": {"n": "Stánek", "m": ["RHRHRHRHRHRH", "RHRHRHRHRHRH", ".W........W.", ".W.YY.OO..W.", ".W.YY.OO..W.", "WWWWWWWWWWWW", "WwWwWwWwWwWw"]}, "tvary": {"n": "Robot", "m": [".....R......", ".....K......", "...SSSSSS...", "...SLSSLS...", "...SSKKSS...", "....SSSS....", ".SSSSSSSSSS.", ".S.SBBBBS.S.", ".S.SBYYBS.S.", "...SSSSSS...", "...SS..SS...", "...KK..KK..."]}, "text": {"n": "Hromádka knih", "m": ["..YYYYYYYY..", "..YHHHHHHY..", ".BBBBBBBBBB.", ".BHHHHHHHHB.", "RRRRRRRRRRR.", "RHHHHHHHHHR.", ".GGGGGGGGGGG"]}, "majak": {"n": "Maják", "m": ["....RRRR....", "...YYYYYY...", "...KYYYYK...", "....HHHH....", "....RRRR....", "....HHHH....", "...RRRRRR...", "...HHHHHH...", "..SSSSSSSS..", "SSSSSSSSSSSS"]}, "zaliv": {"n": "Loď", "m": [".....H......", ".....HH.....", ".....HHH....", ".....HHHH...", ".....W......", "WWWWWWWWWWWW", ".WRWRWRWRWW.", "..WWWWWWWW..", "BBBBBBBBBBBB"]}, "gympl": {"n": "Gymnázium", "m": ["..........RR..........", "..........K...........", ".........RRRR.........", "........RRRRRR........", "........SSSSSS........", "........SSYYSS........", "........SSSSSS........", "RRRRRRRRRRRRRRRRRRRRRR", "SSSSSSSSSSSSSSSSSSSSSS", "SLLSLLSLLSSSSLLSLLSLLS", "SLLSLLSLLSSSSLLSLLSLLS", "SSSSSSSSSSSSSSSSSSSSSS", "SLLSLLSLLSSSSLLSLLSLLS", "SLLSLLSLLSSSSLLSLLSLLS", "SSSSSSSSSSSSSSSSSSSSSS", "SLLSLLSLLSwwSLLSLLSLLS", "SLLSLLSLLSwwSLLSLLSLLS", "SSSSSSSSSSwwSSSSSSSSSS", "TTTTTTTTTTTTTTTTTTTTTT"]}};
+/* ---------- stavebnice ---------- */
+const BCOL={W:'#a8743f',w:'#704822',S:'#aab4b8',s:'#7a868b',R:'#d94a2b',O:'#ff7a45',Y:'#f2c230',G:'#5cb85c',g:'#2f8a3b',B:'#3b8fd9',b:'#235f9c',L:'#a8dcf2',H:'#f5f3ea',K:'#33393b',T:'#e8cc85',P:'#e86fa8'};
+function cells(id){const M=MODELS[id];if(M.c)return M.c;const r=M.m,c=[];M.w=Math.max(...r.map(x=>x.length));M.h=r.length;for(let y=M.h-1;y>=0;y--)for(let x=0;x<M.w;x++){const ch=r[y][x];if(ch&&ch!=='.')c.push([x,y,ch])}M.c=c;return c}
+const bricks=id=>((S.bricks||{})[id]||0);
+function addBricks(id,k){if(!k||!MODELS[id])return;S.bricks=S.bricks||{};S.bricks[id]=(S.bricks[id]||0)+k}
+function brickSVG(id,have,from){const c=cells(id),M=MODELS[id];have=Math.max(0,Math.min(have,c.length));from=from==null?have:Math.max(0,from);let g='',gh='';
+ c.forEach(([x,y,ch],i)=>{const X=x*10,Y=y*10;if(i<have){const nw=i>=from;g+=`<g class="bk${nw?' nb':''}"${nw?` style="animation-delay:${Math.min((i-from)*70,1400)}ms"`:''}><rect x="${X+.4}" y="${Y+.4}" width="9.2" height="9.2" fill="${BCOL[ch]}"/><rect x="${X+.4}" y="${Y+.4}" width="9.2" height="2" fill="#fff" opacity=".35"/><rect x="${X+.4}" y="${Y+7.6}" width="9.2" height="2" fill="#000" opacity=".2"/></g>`}else gh+=`<rect class="gh" x="${X+1.2}" y="${Y+1.2}" width="7.6" height="7.6"/>`});
+ return`<svg class="bmod" viewBox="-2 -2 ${M.w*10+4} ${M.h*10+4}" shape-rendering="crispEdges" role="img" aria-label="${M.n}: ${have} z ${c.length} dílků">${gh}${g}</svg>`}
+const BORDER=['majak',...ISL.filter(x=>x.sub==='MA').map(x=>x.id),'zaliv',...ISL.filter(x=>x.sub==='ČJ').map(x=>x.id)];
+const islName=id=>id==='majak'?'Maják Úloh':id==='zaliv'?'Čtenářský záliv':(islById(id)||{}).name||id;
+function medalPts(){return ISL.reduce((a,x)=>a+medal(x.id),0)+mtMedal()+rdMedal().m}
+const GYMMAX=48;
+function gymShow(){return Math.round(cells('gympl').length*Math.min(medalPts(),GYMMAX)/GYMMAX)}
+function modelsDone(){return BORDER.filter(id=>bricks(id)>=cells(id).length).length}
+function bricksResult(){const bk=Q.bk||{},tot=Object.values(bk).reduce((a,b)=>a+b,0);if(!tot)return'';
+ if(Q.mode==='isl'){const id=Q.id,g=bk[id]||0,N=cells(id).length,h=bricks(id),fin=h>=N&&h-g<N;return`<div class="bres"><div class="bmw">${brickSVG(id,h,h-g)}</div><p><b>+${g} dílků</b> do modelu ${MODELS[id].n} · ${Math.min(h,N)} / ${N}${fin?'<br><b>Model je hotový!</b>':''}</p></div>`}
+ return`<p class="bline"><b>+${tot} dílků</b> do modelů ostrovů</p>`}
+function renderBuildCard(){const pv=document.getElementById('bPrev');if(!pv)return;pv.innerHTML=brickSVG('gympl',gymShow());document.getElementById('bTxt').innerHTML=`Gympl: <b>${Math.min(medalPts(),GYMMAX)} / ${GYMMAX}</b> medailových bodů. Hotové modely ostrovů: <b>${modelsDone()} / ${BORDER.length}</b>.`}
+function buildView(){dlg.classList.add('open');document.body.style.overflow='hidden';card.classList.add('wide');
+ const show=gymShow(),seen=Math.min(S.gymSeen||0,show);
+ card.innerHTML=`<div class="qhead"><h2>Staveniště</h2><button class="btn" data-act="close">Zavřít</button></div>
+ <div class="bgym"><div class="bmw">${brickSVG('gympl',show,seen)}</div><div><h3>Tvůj gympl</h3><p>Každá medaile přidá kus budovy: bronz 1 bod, stříbro 2, zlato 3. Až budeš mít zlato na všech 16 ostrovech, gympl bude hotový.</p><p class="bnum"><b>${Math.min(medalPts(),GYMMAX)}</b> / ${GYMMAX} bodů</p>${show>seen?`<p class="bnew">Od minula přibylo ${show-seen} kostiček!</p>`:''}</div></div>
+ <h3 class="bh">Modely ostrovů</h3><p class="note">2 dílky za úlohu správně napoprvé, 1 dílek s nápovědou nebo napodruhé.</p>
+ <div class="bgal">${BORDER.map(id=>{const c=cells(id).length,h=Math.min(bricks(id),c);return`<div class="bit${h>=c?' done':''}"><div class="bmw">${brickSVG(id,h)}</div><b>${MODELS[id].n}</b><small>${islName(id)} · ${h} / ${c}</small></div>`}).join('')}</div>`;
+ if(show>seen&&show>0){S.gymSeen=show;save();setTimeout(()=>FX.snd.medal(),300)}}
 
 renderAll();
 
