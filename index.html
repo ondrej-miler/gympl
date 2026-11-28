@@ -376,13 +376,24 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
 .bisl .bmw{width:110px;flex:none}
 .bisl small{display:block;color:var(--muted)}
 </style>
-</head>
+<style id="ava-css">
+.hero{display:flex;gap:16px;align-items:center}
+.ava-top{width:clamp(64px,9vw,92px);height:clamp(64px,9vw,92px);flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#eefafc,#a9dbe7);box-shadow:0 0 0 4px rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.2)}
+.ava{display:block;width:100%;height:100%}
+.fb{position:relative}
+.fb .fbava{position:absolute;right:10px;top:-22px;width:68px;height:68px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#fff,#cfeaf1);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.fb h3,.fb p{padding-right:76px}
+.fb p+p{padding-right:0}
+.res .resava{display:block;width:96px;height:96px;margin:0 auto 6px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#fff,#cfeaf1);box-shadow:0 4px 10px rgba(0,0,0,.15)}
+@media (prefers-reduced-motion:no-preference){.fb .fbava{animation:avaPop .45s cubic-bezier(.2,1.6,.4,1)}.res .resava{animation:avaPop .6s cubic-bezier(.2,1.6,.4,1)}}
+@keyframes avaPop{from{transform:scale(.3) translateY(20px);opacity:0}}
+</style></head>
 <body>
 <header class="top">
   <div class="row">
     <div>
-      <h1>Výprava na Gympl</h1>
-      <p class="intro">Vyber ostrov, vyřeš 8 úloh a sbírej medaile.</p>
+      <div class="hero"><span class="ava-top" id="avaTop" aria-hidden="true"></span><div><h1>Výprava na Gympl</h1>
+      <p class="intro">Vyber ostrov, vyřeš 8 úloh a sbírej medaile.</p></div></div>
     </div>
     <div class="stats" id="stats"></div>
     <button class="sndbtn" data-act="snd" aria-pressed="true" aria-label="Zapnout nebo vypnout zvuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="l">Zvuk</span></button>
@@ -943,7 +954,7 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
   if(q.k==='order'){Q.ord=[];document.getElementById('picked').innerHTML='';document.querySelectorAll('.oi').forEach(x=>x.classList.remove('used'));subEl.disabled=true;FX.shake(document.querySelector('.ord'))}
   if(!Q.hint&&q.h)document.getElementById('hintBox').innerHTML=`<div class="hint"><b>Nápověda:</b> ${nb(q.h)}</div>`;Q.hint=true;
   document.querySelectorAll('#acts [data-act=hint]').forEach(x=>x.remove());
-  document.getElementById('fb').innerHTML=`<div class="fb try" role="status"><h3>${FX.icon(false)}Skoro! Zkus to ještě jednou</h3><p>${q.k==='num'?`Odpověď ${nb(Q.firstAns)} nesedí. `:q.k==='mc'?'Tahle možnost to není. ':'Pořadí nesedí. '}${q.h?'Pomůže ti nápověda.':'Přečti si úlohu ještě jednou.'} Za správnou odpověď na druhý pokus je půl bodu.</p></div>`;
+  document.getElementById('fb').innerHTML=`<div class="fb try" role="status"><span class="fbava" aria-hidden="true">${AVA('think')}</span><h3>${FX.icon(false)}Skoro! Zkus to ještě jednou</h3><p>${q.k==='num'?`Odpověď ${nb(Q.firstAns)} nesedí. `:q.k==='mc'?'Tahle možnost to není. ':'Pořadí nesedí. '}${q.h?'Pomůže ti nápověda.':'Přečti si úlohu ještě jednou.'} Za správnou odpověď na druhý pokus je půl bodu.</p></div>`;
   return}
  const second=!!Q.try;
  Q.done=true;const r=ok?(Q.hint||second?.5:1):0;Q.res[Q.i]=r;
@@ -960,7 +971,7 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  if(q.k==='mc')document.querySelectorAll('.ch').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('right');else if(i===Q.sel)b.classList.add('wrong')});
  document.querySelectorAll('.oi,#numin').forEach(b=>b.disabled=true);NP.remove();
  const head=ok?(second?'Napodruhé správně!':Q.hint?'Správně, s nápovědou':'Správně!'):'Tentokrát ne';
- document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" role="status"><h3>${FX.icon(ok)}${head}</h3>${ok?'':`<p>Správná odpověď: <b>${nb(answerText(q))}</b></p>`}<p><b>Postup:</b> ${nb(q.s)}</p>${ok||Q.mode==='hunt'?'':'<p class="note">Úloha jde do Lovce chyb a vrátí se zítra.</p>'}</div>`;
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" role="status"><span class="fbava" aria-hidden="true">${AVA(ok?'happy':'oops')}</span><h3>${FX.icon(ok)}${head}</h3>${ok?'':`<p>Správná odpověď: <b>${nb(answerText(q))}</b></p>`}<p><b>Postup:</b> ${nb(q.s)}</p>${ok||Q.mode==='hunt'?'':'<p class="note">Úloha jde do Lovce chyb a vrátí se zítra.</p>'}</div>`;
  if(ok)FX.float(document.querySelector('#fb .fb h3'),'+'+gain+' XP');
  document.getElementById('acts').innerHTML=`<button class="btn pri" data-act="next" id="nextBtn">${Q.i+1<Q.qs.length?'Další úloha':'Výsledek'}</button>`;if(!NP.touch())document.getElementById('nextBtn').focus()}
 function next(){document.querySelectorAll('.fx-float').forEach(x=>x.remove());Q.i++;if(Q.i>=Q.qs.length)finish();else view()}
@@ -972,7 +983,7 @@ function finish(){clearInterval(timer);const n=Q.qs.length,ok=Q.res.reduce((a,b)
  let body='';
  if(Q.mode==='boss')body=`<ul class="rev">${Q.qs.map((q,i)=>`<li class="${Q.res[i]>0?'':'bad'}"><b>${islById(q.isl).name}:</b> ${Q.res[i]>0?'správně':'chyba – '+nb(q.s)}</li>`).join('')}</ul><p class="note">Chyby z&nbsp;bouře šly do Lovce chyb.</p>`;
  if(Q.mode==='isl'){const m=medal(Q.id);const rf=realFor(Q.id);body=`<p>Medaile ostrova: <b>${MEDNAME[m]}</b>. ${nb(goal(Q.id))}.</p>${rf.length?`<details style="text-align:left"><summary><b>Ostré úlohy tohoto typu z roku 2026 (${rf.length})</b></summary><ul>${rf.map(({t,k})=>`<li><a href="${t.ts}" target="_blank" rel="noopener">${t.code}, úloha ${k.n}</a> – ${nb(k.d)} (${k.pts} b.)</li>`).join('')}</ul><p class="note">Vyřeš je na papír a zkontroluj podle klíče na webu Cermatu.</p></details>`:''}`}
- card.innerHTML=`<div class="res"><h2>${title()}</h2><div class="big"><span class="cnt">${ok}</span> / ${n}</div>${mUp?`<div class="fx-medal">${medalSVG(mNow)}</div><p class="medal-new">Nová medaile: ${MEDNAME[mNow]}!</p>`:''}${pbShow?`<p class="medal-new">Osobní rekord: ${Q.first} z ${n} napoprvé!</p>`:''}${bossRec?`<p class="medal-new">Nejlepší bouře: ${ok} z ${n}!</p>`:''}${brickRes}<p>+${Q.xp} XP${Q.mode!=='boss'?` · napoprvé a bez nápovědy ${Q.first} z ${n}`:''}${Q.mode==='boss'?` · čas ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:''}</p>${body}
+ card.innerHTML=`<div class="res"><span class="resava" aria-hidden="true">${AVA(ok/n>=.75?'happy':ok/n>=.5?'neutral':'oops')}</span><h2>${title()}</h2><div class="big"><span class="cnt">${ok}</span> / ${n}</div>${mUp?`<div class="fx-medal">${medalSVG(mNow)}</div><p class="medal-new">Nová medaile: ${MEDNAME[mNow]}!</p>`:''}${pbShow?`<p class="medal-new">Osobní rekord: ${Q.first} z ${n} napoprvé!</p>`:''}${bossRec?`<p class="medal-new">Nejlepší bouře: ${ok} z ${n}!</p>`:''}${brickRes}<p>+${Q.xp} XP${Q.mode!=='boss'?` · napoprvé a bez nápovědy ${Q.first} z ${n}`:''}${Q.mode==='boss'?` · čas ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:''}</p>${body}
  <div class="acts" style="justify-content:center">${Q.mode==='isl'?`<button class="btn pri" data-act="again">Další výprava sem</button>`:''}<button class="btn" data-act="close">Zpět na mapu</button></div></div>`;
  FX.count(card.querySelector('.res .cnt'),ok,700);
  if(mUp){const md=card.querySelector('.fx-medal');setTimeout(()=>{md.classList.add('in');FX.snd.medal();FX.burst(md,28)},450)}
@@ -1196,6 +1207,24 @@ function buildView(){dlg.classList.add('open');document.body.style.overflow='hid
  <h3 class="bh">Modely ostrovů</h3><p class="note">2 dílky za úlohu správně napoprvé, 1 dílek s nápovědou nebo napodruhé.</p>
  <div class="bgal">${BORDER.map(id=>{const c=cells(id).length,h=Math.min(bricks(id),c);return`<div class="bit${h>=c?' done':''}"><div class="bmw">${brickSVG(id,h)}</div><b>${MODELS[id].n}</b><small>${islName(id)} · ${h} / ${c}</small></div>`}).join('')}</div>`;
  if(show>seen&&show>0){S.gymSeen=show;save();setTimeout(()=>FX.snd.medal(),300)}}
+
+/* ---------- avatar ---------- */
+function AVA(e){e=e||'neutral';const ink='#18323a',sk='#f7d6bd',hr='#b98a55',hl='#d9ad72';
+ const eyes=e==='happy'?`<path d="M42 61q5-5 10 0M68 61q5-5 10 0" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`
+  :e==='think'?`<ellipse cx="49" cy="59" rx="3.6" ry="4.3" fill="#3f6079"/><ellipse cx="73" cy="59" rx="3.6" ry="4.3" fill="#3f6079"/><circle cx="50.3" cy="57.3" r="1.3" fill="#fff"/><circle cx="74.3" cy="57.3" r="1.3" fill="#fff"/>`
+  :`<ellipse cx="47" cy="61" rx="3.6" ry="4.3" fill="#3f6079"/><ellipse cx="73" cy="61" rx="3.6" ry="4.3" fill="#3f6079"/><circle cx="48.3" cy="59.3" r="1.3" fill="#fff"/><circle cx="74.3" cy="59.3" r="1.3" fill="#fff"/>`;
+ const brows=e==='think'?`<path d="M41 51q6-4 11-1M68 47q6-2 11 2" fill="none" stroke="#8a6238" stroke-width="2.6" stroke-linecap="round"/>`
+  :e==='oops'?`<path d="M41 52q6-3 11 0M68 52q6-3 11 0" fill="none" stroke="#8a6238" stroke-width="2.6" stroke-linecap="round" transform="rotate(-4 60 52)"/>`
+  :`<path d="M41 52q6-3 11 0M68 52q6-3 11 0" fill="none" stroke="#8a6238" stroke-width="2.6" stroke-linecap="round"/>`;
+ const mouth=e==='happy'?`<path d="M50 73q10 13 20 0z" fill="#b9473d" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="M53 74h14" stroke="#fff" stroke-width="2.4"/>`
+  :e==='think'?`<path d="M54 77q6 3 12-2" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`
+  :e==='oops'?`<path d="M52 77q4-3 8 0t8 0" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`
+  :`<path d="M52 75q8 6 16 0" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
+ return`<svg viewBox="0 0 120 120" class="ava"><path d="M16 122q4-30 44-33 40 3 44 33z" fill="#a7adb0" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M48 90q12 9 24 0" fill="none" stroke="#7f878a" stroke-width="3"/><path d="M52 98l8 3 8-3-2 5h-12z" fill="#e8e2c8" opacity=".9"/><rect x="51" y="78" width="18" height="13" fill="${sk}"/><circle cx="30" cy="62" r="8.5" fill="${sk}" stroke="${ink}" stroke-width="3"/><circle cx="90" cy="62" r="8.5" fill="${sk}" stroke="${ink}" stroke-width="3"/><ellipse cx="60" cy="58" rx="29" ry="31" fill="${sk}" stroke="${ink}" stroke-width="3"/><circle cx="41" cy="70" r="5" fill="#f2a49a" opacity=".35"/><circle cx="79" cy="70" r="5" fill="#f2a49a" opacity=".35"/>
+ <path d="M30 56q-4-26 26-33 32-5 36 28l-4-6-3 9-6-12-5 9-5-12-5 10-4-12-6 11-3-10-5 9-4-7z" fill="${hr}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/><path d="M46 30q8-4 16-2M66 29q8 2 13 8M40 38q4-5 9-6" fill="none" stroke="${hl}" stroke-width="2.6" stroke-linecap="round"/><path d="M58 22l2-6 4 6M50 24l-1-5 5 3" fill="${hr}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+ ${brows}${eyes}<path d="M60 64q-2 6 1 7" fill="none" stroke="#d9a587" stroke-width="2.4" stroke-linecap="round"/>${mouth}</svg>`}
+
+(()=>{const t=document.getElementById('avaTop');if(t)t.innerHTML=AVA('happy');const sh=document.querySelector('.sea .ship');if(sh)sh.insertAdjacentHTML('afterbegin','<svg x="22" y="0" width="40" height="40" viewBox="0 0 120 120">'+AVA('happy').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')+'</svg>')})();
 
 renderAll();
 
