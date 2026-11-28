@@ -418,6 +418,43 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
 @media (prefers-reduced-motion:no-preference){.gq .gc.on{animation:fxPop .25s ease-out}.sea .ship.sailing{animation:shipRock .9s ease-in-out}}
 @keyframes shipRock{25%{transform:rotate(-6deg)}75%{transform:rotate(5deg)}}
 </style>
+<style id="compete-css">
+.duel{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#e6f6ed,#fdeee8);border-radius:20px;padding:10px 14px;margin:2px 0 8px}
+.duel .side{display:flex;align-items:center;gap:10px;flex:1}
+.duel .side.cp{justify-content:flex-end;text-align:right}
+.duel .side>div{display:flex;flex-direction:column;gap:4px}
+.duel b{font-family:"Baloo 2",sans-serif;font-size:17px;line-height:1.1}
+.duel small{font-size:12px;color:var(--muted)}
+.dava,.dcap{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;background:radial-gradient(circle at 40% 35%,#fff,#cfeaf1)}
+.dcap{background:radial-gradient(circle at 40% 35%,#fff,#f6d3c4)}
+.dcap svg,.dava svg,.dava img{width:100%;height:100%;display:block}
+.vs{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;color:var(--coral2)}
+.hearts{display:flex;gap:3px}
+.fx-float.dmg{animation-name:fxDmg}@keyframes fxDmg{0%{opacity:0;transform:translate(-50%,-40%) scale(.6)}20%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-120%)}}
+.hrt{width:22px;height:20px}.hrt path{fill:#e0402a;stroke:#2a3a40;stroke-width:1.5}.hrt.off path{fill:#e6dcd0}
+.hpbar{display:block;width:min(160px,32vw);height:12px;border-radius:6px;background:#eadfd2;overflow:hidden;margin-left:auto}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a45,#d94a2b);transition:width .5s cubic-bezier(.3,1.3,.5,1);margin-left:auto}
+.duelres .dcap.big{width:120px;height:120px;margin:0 auto 8px;display:block}
+@media (prefers-reduced-motion:no-preference){.duelres .dcap.down{animation:captDown .9s ease-in forwards}}
+@keyframes captDown{30%{transform:rotate(-12deg)}100%{transform:rotate(25deg) translateY(10px);opacity:.75}}
+.duelbtn{border-color:var(--coral2);color:var(--coral2)}
+.pvh{margin:14px 0 6px;font-size:18px}
+.pvopts{display:flex;flex-wrap:wrap;gap:8px}
+.pvopts .ch{width:auto;min-height:48px;padding:8px 14px}
+.pvhud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;background:rgba(0,0,0,.04);border-radius:14px;padding:8px 12px;margin:2px 0 8px}
+.pvbar{flex:1;min-width:100px;height:10px;border-radius:5px;background:#eadfd2;overflow:hidden}.pvbar i{display:block;height:100%;width:100%;background:var(--sea);transition:width .2s linear}
+.pvscore{display:flex;justify-content:center;align-items:center;gap:22px;margin:8px 0}
+.pvscore div{display:flex;flex-direction:column;align-items:center}.pvscore b{font-family:"Baloo 2",sans-serif;font-size:48px;line-height:1;color:var(--coral2)}.pvscore .dash{font-size:40px;font-weight:800}
+.pvt{width:100%;border-collapse:collapse;font-size:15px;text-align:left;margin:10px 0}.pvt th,.pvt td{padding:6px 8px;border-bottom:1px solid var(--line)}.pvt .okc{color:var(--ok);font-weight:700}.pvt .badc{color:var(--coral2)}
+.pvsol{text-align:left;margin:8px 0}.pvsol li{margin:6px 0}
+.ghost{display:flex;flex-direction:column;gap:2px;margin:0 0 10px}
+.ghost .lane{position:relative;height:28px;border-radius:14px;background:repeating-linear-gradient(90deg,#d9f3f6 0 18px,#c6ebf1 18px 36px);border:2px solid var(--line)}
+.ghost .lane i{position:absolute;top:2px;width:30px;height:20px;margin-left:-2px;transition:left .8s ease;background-repeat:no-repeat;background-position:center;background-size:contain}
+.ghost .gb{opacity:.45;filter:grayscale(1);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M14 2v12' stroke='%23333' stroke-width='1.5'/%3E%3Cpath d='M15 3l8 9h-8z' fill='%23fff' stroke='%23333'/%3E%3Cpath d='M3 14h24l-4 5H7z' fill='%23666' stroke='%23333'/%3E%3C/svg%3E")}
+.ghost .mb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M14 2v12' stroke='%2318323a' stroke-width='1.5'/%3E%3Cpath d='M15 3l8 9h-8z' fill='%23fff' stroke='%2318323a'/%3E%3Cpath d='M15 2l5 2-5 2z' fill='%23ff6a3d'/%3E%3Cpath d='M3 14h24l-4 5H7z' fill='%23ff6a3d' stroke='%2318323a'/%3E%3C/svg%3E")}
+.ghost small{font-size:12px;color:var(--muted)}
+.port.family{color:var(--ink);background:radial-gradient(130% 110% at 25% 15%,#fff,#fde3d7 60%,#f6c9b4);box-shadow:inset 0 3px 0 rgba(255,255,255,.75),0 7px 0 #e0a48a,0 16px 26px rgba(0,0,0,.22)}
+</style>
 </head>
 <body>
 <header class="top">
@@ -440,6 +477,11 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
     <div class="arch"><h2>Přístav a výzvy</h2>
       <div class="ports">
         <div class="port build"><div class="bprev" id="bPrev"></div><div class="btxt"><h2>Staveniště</h2><p id="bTxt"></p><p class="note">Za vyřešené úlohy dostáváš dílky na modely ostrovů. Za medaile roste tvůj gympl.</p><div><button class="btn pri" data-act="build">Otevřít stavbu</button></div></div></div>
+        <div class="port family">
+          <div class="phead"><h2>Souboj s rodinou</h2><svg class="art" viewBox="0 0 128 88" aria-hidden="true"><circle cx="34" cy="34" r="16" fill="#f7d6bd" stroke="#18323a" stroke-width="2.5"/><path d="M20 30q2-16 16-16 14 0 14 14-6-6-14-6t-16 8z" fill="#a8804f" stroke="#18323a" stroke-width="2"/><path d="M14 86q2-22 20-24 18 2 20 24z" fill="#a7adb0" stroke="#18323a" stroke-width="2.5"/><circle cx="94" cy="32" r="17" fill="#f1c9a5" stroke="#18323a" stroke-width="2.5"/><path d="M78 26q4-14 16-14t16 14q-8-4-16-4t-16 4z" fill="#5a3a22" stroke="#18323a" stroke-width="2"/><path d="M72 86q2-24 22-26 20 2 22 26z" fill="#3b8fd9" stroke="#18323a" stroke-width="2.5"/><text x="64" y="58" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#d94a2b">VS</text></svg></div>
+          <p>Ty proti tátovi, mamce, Mančí nebo babičce. Stejné úlohy, kdo má víc bodů, vyhrává.</p>
+          <div><button class="btn pri" data-act="pvsetup">Vyzvat soupeře</button></div>
+        </div>
         <div class="port harbor">
           <div class="phead"><div><h2>Lovec chyb</h2><div class="big" id="dueN">0</div></div><svg class="art" viewBox="0 0 128 88" aria-hidden="true"><path d="M0 70q16-8 32 0t32 0 32 0 32 0v18H0z" fill="#138aa6"/><path d="M8 44h70v8H8z" fill="#b07a45" stroke="#18323a" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 52v24M40 52v24M64 52v24" stroke="#5a3a22" stroke-width="5"/><rect x="14" y="26" width="18" height="18" rx="2" fill="#e8b62c" stroke="#18323a" stroke-width="2.5"/><rect x="34" y="32" width="14" height="12" rx="2" fill="#ff6a3d" stroke="#18323a" stroke-width="2.5"/><path d="M94 40v24" stroke="#18323a" stroke-width="2.5"/><path d="M96 42l20 20H96z" fill="#fff" stroke="#18323a" stroke-width="2" stroke-linejoin="round"/><path d="M80 64h44l-6 9H86z" fill="#ff6a3d" stroke="#18323a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="64" cy="22" r="10" fill="#fff" stroke="#18323a" stroke-width="2.5"/><path d="M71 29l9 9" stroke="#18323a" stroke-width="4" stroke-linecap="round"/></svg></div>
           <p id="dueTxt">Chyby k&nbsp;ulovení dnes.</p>
@@ -959,7 +1001,7 @@ function start(mode,id){let qs=[];
  if(mode==='boss'){clearInterval(timer);timer=setInterval(tick,1000)}
  view()}
 function tick(){if(!Q||Q.mode!=='boss')return clearInterval(timer);const left=900-Math.floor((Date.now()-Q.t0)/1000);const el=document.getElementById('timer');if(el)el.textContent=`${Math.floor(Math.max(left,0)/60)}:${String(Math.max(left,0)%60).padStart(2,'0')}`;{const sk=document.getElementById('sky');if(sk)sk.style.width=Math.min(100,(900-Math.max(left,0))/900*100)+'%'}if(left<=0){while(Q.res.length<Q.qs.length)Q.res.push(0);finish()}}
-function title(){return Q.mode==='boss'?'Bouře u Gymplu':Q.mode==='hunt'?'Lovec chyb':islById(Q.id).name}
+function title(){return Q.mode==='boss'?'Bouře u Gymplu':Q.mode==='hunt'?'Lovec chyb':Q.mode==='pvp'?'Souboj s rodinou':Q.mode==='duel'?'Souboj: '+islById(Q.id).name:islById(Q.id).name}
 function view(){const q=Q.qs[Q.i];Q.hint=false;Q.sel=null;Q.done=false;Q.ord=[];Q.try=0;Q.firstAns='';
  const dots=Q.qs.map((_,i)=>`<i class="${i===Q.i?'cur':''} ${Q.mode!=='boss'&&Q.res[i]!==undefined?(Q.res[i]>0?'ok':'bad'):''}"></i>`).join('');
  let ans='';
@@ -972,8 +1014,9 @@ function view(){const q=Q.qs[Q.i];Q.hint=false;Q.sel=null;Q.done=false;Q.ord=[];
  <p class="note">Úloha ${Q.i+1} z ${Q.qs.length}${Q.mode==='hunt'?' · '+islById(q.isl).name:''}</p>
  <div class="qt">${nb(q.t)}</div>${q.cube?`<div class="fig3"><div class="fig">${q.fig}</div><div class="c3d"><canvas id="c3d" aria-label="Stavba ve 3D, otáčej prstem"></canvas><span class="note">Otáčej stavbou prstem</span></div></div>`:q.fig?`<div class="fig">${q.fig}</div>`:''}${ans}
  <div id="hintBox"></div><div id="fb"></div>
- <div class="acts" id="acts"><button class="btn pri" data-act="submit" id="sub" ${q.k==='num'?'':'disabled'}>Odeslat</button>${Q.mode!=='boss'?'<button class="btn" data-act="hint">Nápověda</button>':''}${q.k==='order'?'<button class="btn" data-act="ordreset">Znovu</button>':''}</div>`;
+ <div class="acts" id="acts"><button class="btn pri" data-act="submit" id="sub" ${q.k==='num'?'':'disabled'}>Odeslat</button>${hintAllowed()?'<button class="btn" data-act="hint">Nápověda</button>':''}${q.k==='order'?'<button class="btn" data-act="ordreset">Znovu</button>':''}</div>`;
  if(Q.mode==='boss')tick();
+ modeHUD();
  if(q.cube)C3D.mount(q.cube);
  NP.mountMain();const inp=document.getElementById('numin');if(inp){if(!NP.touch())inp.focus();document.getElementById('numf').addEventListener('submit',e=>{e.preventDefault();submit()})}}
 function answerText(q){if(q.k==='grid')return q.g.mode==='sym'?'zeleně označené čtverečky':'například zeleně označený obrazec';if(q.k==='num')return`${nf(q.a)}${q.u?' '+q.u:''}`;if(q.k==='mc')return q.ch[q.a];return q.a.map(i=>q.it.find(o=>o.i===i).t).join(' → ')}
@@ -983,7 +1026,7 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  if(q.k==='order'){if(Q.ord.length<q.it.length)return;ok=Q.ord.every((v,i)=>v===i)}
  if(q.k==='grid'){const c=gridMine();if(!c.length)return;ok=gridOk(q,c)}
  const subEl=document.getElementById('sub');
- if(!ok&&Q.mode!=='boss'&&!Q.try&&!(q.k==='mc'&&q.ch.length<=2)){Q.try=1;FX.snd.bad();
+ if(!ok&&!noRetry()&&!Q.try&&!(q.k==='mc'&&q.ch.length<=2)){Q.try=1;FX.snd.bad();
   if(q.k==='mc'){const w=document.querySelectorAll('.ch')[Q.sel];if(w){w.classList.remove('sel');w.classList.add('wrong');w.disabled=true;FX.shake(w)}Q.sel=null;subEl.disabled=true}
   if(q.k==='num'){const inp=document.getElementById('numin');Q.firstAns=inp.value;inp.value='';FX.shake(document.getElementById('numf'))}
   if(q.k==='grid')FX.shake(document.getElementById('gq'));
@@ -994,13 +1037,13 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
   return}
  const second=!!Q.try;
  Q.done=true;const r=ok?(Q.hint||second?.5:1):0;Q.res[Q.i]=r;
- const id=q.isl;const o=isl(id);o.n++;o.last.push(r);if(o.last.length>20)o.last.shift();
+ const id=q.isl;const opp=Q.mode==='pvp'&&Q.pl===1;if(!opp){const o=isl(id);o.n++;o.last.push(r);if(o.last.length>20)o.last.shift()}
  if(Q.mode==='boss'){if(ok)S.bossOk[id]=(S.bossOk[id]||0)+1}
  if(Q.mode==='hunt'){const c=S.cards.find(c=>c.q.key===q.key);if(c){if(ok&&!second){c.box++;if(c.box>5){S.cards.splice(S.cards.indexOf(c),1);Q.xp+=15}else c.due=td(INT[c.box-1])}else if(ok){c.due=td(1)}else{c.box=1;c.due=td(1)}}}
- else if(!ok)addCard(q);
- const bkN=r===1?2:r>0?1:0;if(bkN){addBricks(id,bkN);Q.bk=Q.bk||{};Q.bk[id]=(Q.bk[id]||0)+bkN}
+ else if(!ok&&!opp)addCard(q);
+ const bkN=opp?0:r===1?2:r>0?1:0;if(bkN){addBricks(id,bkN);Q.bk=Q.bk||{};Q.bk[id]=(Q.bk[id]||0)+bkN}
  const gain=ok?(r===1?10:5):3;Q.xp+=gain;if(r===1){Q.combo++;Q.first++}else Q.combo=0;save();
- if(Q.mode==='boss'){FX.snd.tap();next();return}
+ if(Q.mode==='boss'||Q.mode==='pvp'){if(Q.mode==='boss')(Q.ts=Q.ts||[]).push(Math.round((Date.now()-Q.t0)/1000));else Q.P[Q.pl].t[Q.i]=(Date.now()-Q.qt0)/1000;FX.snd.tap();next();return}
  if(ok){if(r===1)FX.snd.ok(Q.combo-1);else FX.snd.half();if(Q.combo>=3){const dd=document.querySelector('.dots'),cb=Q.combo;setTimeout(()=>FX.float(dd,cb+' v řadě!','combo'),300)}}
  else{FX.snd.bad();FX.shake(q.k==='num'?document.getElementById('numf'):q.k==='mc'?document.querySelectorAll('.ch')[Q.sel]:q.k==='grid'?document.getElementById('gq'):document.getElementById('picked'))}
  const dot=document.querySelectorAll('.dots i')[Q.i];if(dot){dot.classList.add(r>0?'ok':'bad');FX.pop(dot)}
@@ -1009,17 +1052,17 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  const head=ok?(second?'Napodruhé správně!':Q.hint?'Správně, s nápovědou':'Správně!'):'Tentokrát ne';
  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" role="status"><span class="fbava" aria-hidden="true">${AVA(ok?'happy':'oops')}</span><h3>${FX.icon(ok)}${head}</h3>${ok?'':`<p>Správná odpověď: <b>${nb(answerText(q))}</b></p>`}<p><b>Postup:</b> ${nb(q.s)}</p>${ok||Q.mode==='hunt'?'':'<p class="note">Úloha jde do Lovce chyb a vrátí se zítra.</p>'}</div>`;
  if(ok)FX.float(document.querySelector('#fb .fb h3'),'+'+gain+' XP');
- document.getElementById('acts').innerHTML=`<button class="btn pri" data-act="next" id="nextBtn">${Q.i+1<Q.qs.length?'Další úloha':'Výsledek'}</button>`;if(!NP.touch())document.getElementById('nextBtn').focus()}
-function next(){document.querySelectorAll('.fx-float').forEach(x=>x.remove());Q.i++;if(Q.i>=Q.qs.length)finish();else view()}
-function finish(){clearInterval(timer);const n=Q.qs.length,ok=Q.res.reduce((a,b)=>a+(b>0?1:0),0),sec=Math.round((Date.now()-Q.t0)/1000);
+ document.getElementById('acts').innerHTML=`<button class="btn pri" data-act="next" id="nextBtn">${Q.i+1<Q.qs.length?'Další úloha':'Výsledek'}</button>`;if(!NP.touch())document.getElementById('nextBtn').focus();if(Q.mode==='duel')duelHit(r)}
+function next(){document.querySelectorAll('.fx-float').forEach(x=>x.remove());if(modeNext())return;Q.i++;if(Q.i>=Q.qs.length)finish();else view()}
+function finish(){clearInterval(timer);if(Q.mode==='duel')return duelFinish();if(Q.mode==='pvp')return pvpFinish();const n=Q.qs.length,ok=Q.res.reduce((a,b)=>a+(b>0?1:0),0),sec=Math.round((Date.now()-Q.t0)/1000);
  S.best=S.best||{};const pb=Q.mode==='isl'?S.best[Q.id]:null,pbNew=Q.mode==='isl'&&Q.first>(pb?pb.first:0);if(pbNew)S.best[Q.id]={first:Q.first,d:td()};const pbShow=pbNew&&!!pb;const bossRec=Q.mode==='boss'&&S.boss.length>0&&ok>Math.max(...S.boss.map(b=>b.ok));
  Q.xp+=Q.mode==='boss'?50:20;S.xp+=Q.xp;S.days[td()]=(S.days[td()]||0)+1;
- if(Q.mode==='boss'){S.boss.push({d:td(),ok,n,sec});if(S.boss.length>60)S.boss.shift()}save();
+ if(Q.mode==='boss'){Q.ghostBeat=ghostSave(ok,sec);S.boss.push({d:td(),ok,n,sec});if(S.boss.length>60)S.boss.shift()}save();
  const brickRes=bricksResult();const mNow=Q.mode==='isl'?medal(Q.id):0,mUp=Q.mode==='isl'&&mNow>Q.m0;
  let body='';
  if(Q.mode==='boss')body=`<ul class="rev">${Q.qs.map((q,i)=>`<li class="${Q.res[i]>0?'':'bad'}"><b>${islById(q.isl).name}:</b> ${Q.res[i]>0?'správně':'chyba – '+nb(q.s)}</li>`).join('')}</ul><p class="note">Chyby z&nbsp;bouře šly do Lovce chyb.</p>`;
  if(Q.mode==='isl'){const m=medal(Q.id);const rf=realFor(Q.id);body=`<p>Medaile ostrova: <b>${MEDNAME[m]}</b>. ${nb(goal(Q.id))}.</p>${rf.length?`<details style="text-align:left"><summary><b>Ostré úlohy tohoto typu z roku 2026 (${rf.length})</b></summary><ul>${rf.map(({t,k})=>`<li><a href="${t.ts}" target="_blank" rel="noopener">${t.code}, úloha ${k.n}</a> – ${nb(k.d)} (${k.pts} b.)</li>`).join('')}</ul><p class="note">Vyřeš je na papír a zkontroluj podle klíče na webu Cermatu.</p></details>`:''}`}
- card.innerHTML=`<div class="res"><span class="resava" aria-hidden="true">${AVA(ok/n>=.75?'happy':ok/n>=.5?'neutral':'oops')}</span><h2>${title()}</h2><div class="big"><span class="cnt">${ok}</span> / ${n}</div>${mUp?`<div class="fx-medal">${medalSVG(mNow)}</div><p class="medal-new">Nová medaile: ${MEDNAME[mNow]}!</p>`:''}${pbShow?`<p class="medal-new">Osobní rekord: ${Q.first} z ${n} napoprvé!</p>`:''}${bossRec?`<p class="medal-new">Nejlepší bouře: ${ok} z ${n}!</p>`:''}${brickRes}<p>+${Q.xp} XP${Q.mode!=='boss'?` · napoprvé a bez nápovědy ${Q.first} z ${n}`:''}${Q.mode==='boss'?` · čas ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:''}</p>${body}
+ card.innerHTML=`<div class="res"><span class="resava" aria-hidden="true">${AVA(ok/n>=.75?'happy':ok/n>=.5?'neutral':'oops')}</span><h2>${title()}</h2><div class="big"><span class="cnt">${ok}</span> / ${n}</div>${mUp?`<div class="fx-medal">${medalSVG(mNow)}</div><p class="medal-new">Nová medaile: ${MEDNAME[mNow]}!</p>`:''}${pbShow?`<p class="medal-new">Osobní rekord: ${Q.first} z ${n} napoprvé!</p>`:''}${bossRec?`<p class="medal-new">Nejlepší bouře: ${ok} z ${n}!</p>`:''}${Q.ghostBeat?'<p class="medal-new">Porazil jsi svého ducha!</p>':''}${brickRes}<p>+${Q.xp} XP${Q.mode!=='boss'?` · napoprvé a bez nápovědy ${Q.first} z ${n}`:''}${Q.mode==='boss'?` · čas ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:''}</p>${body}
  <div class="acts" style="justify-content:center">${Q.mode==='isl'?`<button class="btn pri" data-act="again">Další výprava sem</button>`:''}<button class="btn" data-act="close">Zpět na mapu</button></div></div>`;
  FX.count(card.querySelector('.res .cnt'),ok,700);
  if(mUp){const md=card.querySelector('.fx-medal');setTimeout(()=>{md.classList.add('in');FX.snd.medal();FX.burst(md,28)},450)}
@@ -1214,7 +1257,7 @@ function islInfo(id){const x=islById(id);if(!x)return;const s=stat(id),m=medal(i
  <div class="bisl"><div class="bmw">${brickSVG(id,bricks(id))}</div><div><b>Model: ${MODELS[id].n}</b><small>${Math.min(bricks(id),cells(id).length)} / ${cells(id).length} dílků</small></div></div>
  <div class="istats"><div><small>Úspěšnost</small><b>${s.cnt?Math.round(s.avg*100)+' %':'–'}</b></div><div><small>Odpovědí</small><b>${s.n}</b></div><div><small>Osobní rekord</small><b>${b?b.first+' z 8':'–'}</b></div>${rs?`<div><small>Ostré 2026</small><b>${rs.p}/${rs.m} b.</b></div>`:''}</div>
  <p class="note">${nb(goal(id))}.</p>
- <div class="acts"><button class="btn pri big" data-act="isl" data-id="${id}">Vyplout · 8 úloh</button></div>`;
+ <div class="acts"><button class="btn pri big" data-act="isl" data-id="${id}">Vyplout · 8 úloh</button><button class="btn big duelbtn" data-act="duel" data-id="${id}">Souboj s kapitánem · úroveň ${duelLv(id)}</button></div>`;
  const go=card.querySelector('[data-act=isl]');if(go&&!NP.touch())go.focus()}
 
 const MODELS={"cisla": {"n": "Počítadlo", "m": ["WWWWWWWWWWWW", "WRRRwwwwwwwW", "WwwwwwwYYYYW", "WBBwwwwwwwwW", "WwwwwwGGGGGW", "WWWWWWWWWWWW", ".W........W.", ".W........W."]}, "zlomky": {"n": "Dort", "m": [".....Y......", ".....R......", ".....H......", "..PPPPPPPP..", "..HHHHHHHH..", "..PPPPPPPP..", ".OOOOOOOOOO.", ".HHHHHHHHHH.", ".OOOOOOOOOO."]}, "slovni": {"n": "Hora s vlajkou", "m": [".....RR.....", ".....RRR....", ".....K......", "....HHH.....", "...HHSSS....", "..SSSSSsS...", ".SSsSSSSSS..", "SSSSSSsSSSSS", "GGGGGGGGGGGG"]}, "sit": {"n": "Pyramida", "m": [".....YY.....", "....YYYY....", "...YYTYYY...", "..YYYYYYTY..", ".YTYYYYYYYY.", "YYYYYYTYYYYY", "TTTTTTTTTTTT"]}, "krychle": {"n": "Kostka", "m": ["KKKKKKKK", "KRRBBYYK", "KRRBBYYK", "KGGOOHHK", "KGGOOHHK", "KBBYYRRK", "KBBYYRRK", "KKKKKKKK"]}, "rady": {"n": "Chrám", "m": [".....RR.....", "...RRRRRR...", ".RRRRRRRRRR.", "HHHHHHHHHHHH", ".H..H..H..H.", ".H..H..H..H.", ".H..H..H..H.", ".H..H..H..H.", "SSSSSSSSSSSS"]}, "data": {"n": "Graf", "m": ["..........YY", ".......RR.YY", ".......RR.YY", ".BB....RR.YY", ".BB.OO.RR.YY", ".BB.OO.RR.YY", ".BB.OO.RR.YY", "KKKKKKKKKKKK"]}, "iy": {"n": "Strom", "m": [".....gg.....", "....gGGg....", "...gGGGGg...", "..gGGgGGGg..", ".gGGGGGGgGg.", "gGGgGGGGGGGg", ".....ww.....", ".....ww.....", "...wwwwww..."]}, "pravopis": {"n": "Žabák na leknínu", "m": ["..HH....HH..", ".HKH....HKH.", ".GGGGGGGGGG.", ".GGRRRRRRGG.", ".GGGGGGGGGG.", "..gg....gg..", "gggggggggggg"]}, "druhy": {"n": "Domek", "m": [".....RR.....", "....RRRR....", "...RRRRRR...", "..RRRRRRRR..", "..HHHHHHHH..", "..HLLHHLLH..", "..HHHwwHHH..", "..HHHwwHHH..", "GGGGGGGGGGGG"]}, "skladba": {"n": "Most", "m": ["K.K.K.K.K.K.", "WWWWWWWWWWWW", "SSSSSSSSSSSS", "SSS......SSS", "SS........SS", "SS.BBBBBB.SS", "BBBBBBBBBBBB"]}, "slova": {"n": "Stánek", "m": ["RHRHRHRHRHRH", "RHRHRHRHRHRH", ".W........W.", ".W.YY.OO..W.", ".W.YY.OO..W.", "WWWWWWWWWWWW", "WwWwWwWwWwWw"]}, "tvary": {"n": "Robot", "m": [".....R......", ".....K......", "...SSSSSS...", "...SLSSLS...", "...SSKKSS...", "....SSSS....", ".SSSSSSSSSS.", ".S.SBBBBS.S.", ".S.SBYYBS.S.", "...SSSSSS...", "...SS..SS...", "...KK..KK..."]}, "text": {"n": "Hromádka knih", "m": ["..YYYYYYYY..", "..YHHHHHHY..", ".BBBBBBBBBB.", ".BHHHHHHHHB.", "RRRRRRRRRRR.", "RHHHHHHHHHR.", ".GGGGGGGGGGG"]}, "majak": {"n": "Maják", "m": ["....RRRR....", "...YYYYYY...", "...KYYYYK...", "....HHHH....", "....RRRR....", "....HHHH....", "...RRRRRR...", "...HHHHHH...", "..SSSSSSSS..", "SSSSSSSSSSSS"]}, "zaliv": {"n": "Loď", "m": [".....H......", ".....HH.....", ".....HHH....", ".....HHHH...", ".....W......", "WWWWWWWWWWWW", ".WRWRWRWRWW.", "..WWWWWWWW..", "BBBBBBBBBBBB"]}, "gympl": {"n": "Gymnázium", "m": ["..........RR..........", "..........K...........", ".........RRRR.........", "........RRRRRR........", "........SSSSSS........", "........SSYYSS........", "........SSSSSS........", "RRRRRRRRRRRRRRRRRRRRRR", "SSSSSSSSSSSSSSSSSSSSSS", "SLLSLLSLLSSSSLLSLLSLLS", "SLLSLLSLLSSSSLLSLLSLLS", "SSSSSSSSSSSSSSSSSSSSSS", "SLLSLLSLLSSSSLLSLLSLLS", "SLLSLLSLLSSSSLLSLLSLLS", "SSSSSSSSSSSSSSSSSSSSSS", "SLLSLLSLLSwwSLLSLLSLLS", "SLLSLLSLLSwwSLLSLLSLLS", "SSSSSSSSSSwwSSSSSSSSSS", "TTTTTTTTTTTTTTTTTTTTTT"]}};
@@ -1377,6 +1420,82 @@ function sailTo(id,cb){const sea=document.querySelector('.sea'),ship=sea&&sea.qu
  const go=()=>{const sr=sea.getBoundingClientRect(),r=el.getBoundingClientRect();ship.classList.add('docked','sailing');ship.style.right='auto';ship.style.left=Math.min(sr.width-100,Math.max(0,r.right-sr.left-58))+'px';ship.style.top=(r.top-sr.top-44)+'px';FX.snd.tap();setTimeout(()=>{ship.classList.remove('sailing');FX.burst(el,10);cb()},950)};
  const r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40){el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(go,450)}else go()}
 function gridWhy(q){const c=gridMine(),g=q.g,P=gridPerim(c,g.w);const m=[];if(c.length!==g.n)m.push(`Máš ${c.length} čtverečků, má jich být ${g.n}.`);if(!gridConn(c,g.w))m.push('Obrazec není souvislý.');if(P!==g.p)m.push(`Obvod je ${P} cm, má být ${g.p} cm.`);return m.join(' ')+' '}
+
+/* ---------- soutěžní režimy ---------- */
+const CAPT={cisla:['Kapitán Násobilka','#d94a2b'],zlomky:['Kapitánka Půlka','#e86fa8'],slovni:['Kapitán Horal','#3b8fd9'],sit:['Kapitán Pravítko','#e8b62c'],krychle:['Kapitán Kostka','#138aa6'],rady:['Kapitán Řadovka','#8e5bd1'],data:['Kapitánka Tabulka','#1d7f4e'],iy:['Kapitán Ypsilon','#2f8a3b'],pravopis:['Kapitánka Čárka','#235f9c'],druhy:['Kapitán Podstatný','#ff7a45'],skladba:['Kapitán Podmět','#704822'],slova:['Kapitánka Přísloví','#d94a2b'],tvary:['Kapitán Sloveso','#6f7b80'],text:['Kapitánka Knihomolka','#8e5bd1']};
+function captSVG(id,mood){const c=(CAPT[id]||['','#d94a2b'])[1],ink='#2a3a40';const sad=mood==='hit'||mood==='lost';
+ return`<svg viewBox="0 0 120 120" class="capt"><path d="M14 122q4-28 46-31 42 3 46 31z" fill="${c}" stroke="${ink}" stroke-width="2.6"/><path d="M48 92l12 14 12-14" fill="#fff" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="60" cy="60" rx="27" ry="29" fill="#f1c9a5" stroke="${ink}" stroke-width="2.6"/>
+ <path d="M34 66q0 24 26 26 26-2 26-26-6 8-26 8t-26-8z" fill="#5a3a22" stroke="${ink}" stroke-width="2.2"/><path d="M50 74q10 ${sad?-4:6} 20 0" fill="none" stroke="#f3e2d2" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="50" cy="56" r="3.6" fill="${ink}"/><path d="M64 50h14v11q-7 4-14 0z" fill="${ink}"/><path d="M33 52l30-4M78 48l12-6" stroke="${ink}" stroke-width="2.2"/>
+ <path d="M44 50q6-${sad?1:4} 12-1" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M20 36q40-30 80 0l-6 8q-34-14-68 0z" fill="#26343a" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 20q20-12 40 0l4 12q-24-8-48 0z" fill="#26343a" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="27" r="5" fill="#fff"/><path d="M56 26l8 3M64 26l-8 3" stroke="${ink}" stroke-width="1.6"/></svg>`}
+const heartSVG=f=>`<svg viewBox="0 0 24 22" class="hrt${f?'':' off'}"><path d="M12 21S1 14 1 7a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 7-11 14-11 14z"/></svg>`;
+function duelLv(id){return Math.min(3,((S.duel||{})[id]||0)+1)}
+const DUEL_HP=[0,6,8,10];
+function duelStart(id){const lv=duelLv(id),seen=new Set(),qs=[];let g=0;while(qs.length<24&&g<200){const q=gen(id);g++;if(seen.has(q.key))continue;seen.add(q.key);qs.push(q)}
+ S.lastIsl=id;Q={mode:'duel',id,lv,qs,i:0,res:[],hint:false,sel:null,done:false,t0:Date.now(),xp:0,combo:0,first:0,hp:DUEL_HP[lv],hp0:DUEL_HP[lv],hearts:3,m0:medal(id)};
+ dlg.classList.add('open');document.body.style.overflow='hidden';card.classList.remove('wide');view()}
+function hintAllowed(){return Q.mode!=='boss'&&Q.mode!=='pvp'&&!(Q.mode==='duel'&&Q.lv>=2)}
+function noRetry(){return Q.mode==='boss'||Q.mode==='pvp'||(Q.mode==='duel'&&Q.lv>=3)}
+function duelHUD(){return`<div class="duel" id="duel"><div class="side me"><span class="dava">${AVA('neutral')}</span><div><b>Ty</b><span class="hearts" id="hearts">${[0,1,2].map(i=>heartSVG(i<Q.hearts)).join('')}</span></div></div><div class="vs">VS</div><div class="side cp"><div><b>${CAPT[Q.id][0]}</b><span class="hpbar"><i id="hpi" style="width:${Q.hp/Q.hp0*100}%"></i></span><small id="hpt">${nf(Q.hp)} / ${Q.hp0}</small></div><span class="dcap" id="dcap">${captSVG(Q.id)}</span></div></div>`}
+function duelHit(r){const cp=document.getElementById('dcap');if(r>0){const d=r===1?1:.5;Q.hp=Math.max(0,Q.hp-d);const hi=document.getElementById('hpi');if(hi)hi.style.width=Q.hp/Q.hp0*100+'%';const ht=document.getElementById('hpt');if(ht)ht.textContent=`${nf(Q.hp)} / ${Q.hp0}`;if(cp){cp.innerHTML=captSVG(Q.id,'hit');FX.shake(cp);FX.float(cp,'−'+nf(d),'combo dmg')}}
+ else{Q.hearts=Math.max(0,Q.hearts-1);const h=document.getElementById('hearts');if(h){h.innerHTML=[0,1,2].map(i=>heartSVG(i<Q.hearts)).join('');FX.shake(h)}}
+ const nb_=document.getElementById('nextBtn');if(nb_&&(Q.hp<=0||Q.hearts<=0))nb_.textContent='Výsledek souboje'}
+function duelFinish(){const win=Q.hp<=0,id=Q.id,lv=Q.lv;let xp=win?30*lv:10;Q.xp+=xp;S.xp+=Q.xp;S.days[td()]=(S.days[td()]||0)+1;let bonus=0;
+ if(win){S.duel=S.duel||{};S.duel[id]=Math.max(S.duel[id]||0,lv);bonus=5*lv;addBricks(id,bonus)}save();
+ card.innerHTML=`<div class="res duelres"><span class="dcap big${win?' down':''}">${captSVG(id,win?'lost':'')}</span><h2>${win?`Porazil jsi kapitána!`:`${CAPT[id][0]} tentokrát vyhrál`}</h2><p class="medal-new">${win?(lv<3?`Odemkl jsi úroveň ${lv+1}.`:'Zvládl jsi nejtěžší úroveň!'):`Kapitánovi zbývalo ${nf(Q.hp)} z ${Q.hp0} síly.`}</p><p>${win?`+${bonus} dílků do modelu ${MODELS[id].n} · `:''}+${Q.xp} XP</p><p class="note">${lv===1?'Úroveň 1: nápověda i druhý pokus povoleny.':lv===2?'Úroveň 2: bez nápovědy, druhý pokus povolen.':'Úroveň 3: bez nápovědy a bez druhého pokusu – jako u testu.'}</p>
+ <div class="acts" style="justify-content:center"><button class="btn pri" data-act="duel" data-id="${id}">${win?(lv<3?'Další úroveň':'Znovu'):'Zkusit znovu'}</button><button class="btn" data-act="close">Zpět na mapu</button></div></div>`;
+ if(win)setTimeout(()=>{FX.snd.medal();FX.burst(card.querySelector('.dcap'),30)},300);else FX.snd.half();renderAll()}
+/* souboj s rodinou */
+const OPP=[['Táta Ondra',1],['Mamka Kája',1],['Mančí',0],['Babička Iva',1],['Babička Zuzka',1],['Děda Petr',1],['Děda Jirka',1],['Séba',0],['Tonda',0]];
+let PV={opp:0,area:'MA',lim:20};
+function pvpSetup(){dlg.classList.add('open');document.body.style.overflow='hidden';card.classList.remove('wide');
+ const rec=(S.pvp||[]).filter(x=>x.opp===OPP[PV.opp][0]);const w=rec.filter(x=>x.me>x.them).length,l=rec.filter(x=>x.me<x.them).length;
+ card.innerHTML=`<div class="qhead"><h2>Souboj s rodinou</h2><button class="btn" data-act="close">Zavřít</button></div>
+ <p>Oba vyřešíte stejných 8 úloh na tomto iPadu – nejdřív ty, pak soupeř. Za správnou odpověď je 10 bodů a za rychlost až 5 bodů navíc. Kdo má víc, vyhrává.</p>
+ <h3 class="pvh">Soupeř</h3><div class="pvopts">${OPP.map(([n],i)=>`<button class="ch${i===PV.opp?' sel':''}" data-act="pvopp" data-i="${i}">${n}</button>`).join('')}</div>
+ <h3 class="pvh">Úlohy</h3><div class="pvopts">${[['MA','Matematika'],['ČJ','Čeština'],['MIX','Mix']].map(([k,n])=>`<button class="ch${PV.area===k?' sel':''}" data-act="pvarea" data-k="${k}">${n}</button>`).join('')}</div>
+ <h3 class="pvh">Výhoda pro Matouška</h3><div class="pvopts">${[[0,'Bez výhody'],[30,'Soupeř má 30 s na úlohu'],[20,'Soupeř má 20 s na úlohu']].map(([k,n])=>`<button class="ch${PV.lim===k?' sel':''}" data-act="pvlim" data-k="${k}">${n}</button>`).join('')}</div>
+ ${rec.length?`<p class="note">Bilance proti soupeři: ${w} : ${l}${rec.length-w-l?` (remízy ${rec.length-w-l})`:''}</p>`:''}
+ <div class="acts"><button class="btn pri big" data-act="pvgo">Začít souboj</button></div>`}
+function pvpStart(){const area=PV.area,ids=ISL.filter(x=>area==='MIX'||x.sub===area).map(x=>x.id);const seen=new Set(),qs=[];let g=0;while(qs.length<8&&g<300){const q=gen(pick(ids));g++;if(seen.has(q.key))continue;seen.add(q.key);qs.push(q)}
+ Q={mode:'pvp',id:null,qs,i:0,res:[],hint:false,sel:null,done:false,t0:Date.now(),xp:0,combo:0,first:0,pl:0,P:[{name:'Matouš',res:[],t:[],lim:0},{name:OPP[PV.opp][0],res:[],t:[],lim:PV.lim}],qt0:0};pvpHand()}
+function pvpHand(){const p=Q.P[Q.pl];card.innerHTML=`<div class="res"><h2>Teď hraje: ${p.name}</h2><p>${Q.pl===0?'Ostatní se nedívají!':'Matoušek se nedívá!'}</p>${p.lim?`<p class="note">Na každou úlohu je ${p.lim} sekund.</p>`:''}<div class="acts" style="justify-content:center"><button class="btn pri big" data-act="pvready">Jdu na to</button></div></div>`}
+let pvT=0;
+function pvpHUD(){const p=Q.P[Q.pl];return`<div class="pvhud"><b>${p.name}</b> · úloha ${Q.i+1} z ${Q.qs.length}${p.lim?`<span class="pvbar"><i id="pvi"></i></span><span id="pvs">${p.lim} s</span>`:''}</div>`}
+function pvpTick(){clearInterval(pvT);const p=Q.P[Q.pl];Q.qt0=Date.now();if(!p.lim)return;pvT=setInterval(()=>{if(!Q||Q.mode!=='pvp'||Q.done){clearInterval(pvT);return}const left=p.lim-(Date.now()-Q.qt0)/1000;const i=document.getElementById('pvi');if(i)i.style.width=Math.max(0,left/p.lim*100)+'%';const s=document.getElementById('pvs');if(s)s.textContent=Math.max(0,Math.ceil(left))+' s';if(left<=0){clearInterval(pvT);Q.res[Q.i]=0;Q.P[Q.pl].t[Q.i]=p.lim;Q.done=true;FX.snd.bad();next()}},200)}
+function pvpPts(p,i){return p.res[i]>0?10+Math.max(0,5-Math.floor((p.t[i]||99)/6)):0}
+function pvpFinish(){clearInterval(pvT);const [A,B]=Q.P;const sa=A.res.reduce((x,_,i)=>x+pvpPts(A,i),0),sb=B.res.reduce((x,_,i)=>x+pvpPts(B,i),0);
+ S.pvp=S.pvp||[];S.pvp.push({d:td(),opp:B.name,me:sa,them:sb});if(S.pvp.length>100)S.pvp.shift();const xp=20+(sa>sb?20:0);S.xp+=xp;S.days[td()]=(S.days[td()]||0)+1;save();
+ const rec=S.pvp.filter(x=>x.opp===B.name),w=rec.filter(x=>x.me>x.them).length,l=rec.filter(x=>x.me<x.them).length;
+ const win=sa>sb?'Vyhrál Matoušek!':sa<sb?`Vyhrál${/a$|í$|Iva|Zuzka|Kája/.test(B.name.split(' ').pop())?'a':''} ${B.name}`:'Remíza!';
+ card.innerHTML=`<div class="res pvres"><span class="resava">${AVA(sa>=sb?'happy':'oops')}</span><h2>${win}</h2><div class="pvscore"><div><small>Matoušek</small><b>${sa}</b></div><div class="dash">:</div><div><small>${B.name}</small><b>${sb}</b></div></div>
+ <table class="pvt"><tr><th>Úloha</th><th>Matoušek</th><th>${B.name}</th></tr>${Q.qs.map((q,i)=>`<tr><td>${i+1}. ${islById(q.isl).name}</td><td class="${A.res[i]>0?'okc':'badc'}">${A.res[i]>0?'✓':'✗'} ${Math.round(A.t[i]||0)} s · ${pvpPts(A,i)} b.</td><td class="${B.res[i]>0?'okc':'badc'}">${B.res[i]>0?'✓':'✗'} ${Math.round(B.t[i]||0)} s · ${pvpPts(B,i)} b.</td></tr>`).join('')}</table>
+ <p class="note">Celková bilance: Matoušek ${w} : ${l} ${B.name}. Matoušek +${xp} XP.</p>
+ <details class="pvsol"><summary><b>Ukázat správné odpovědi</b></summary><ol>${Q.qs.map(q=>`<li>${nb(q.t.replace(/<[^>]+>/g,''))} <b>${nb(answerText(q))}</b></li>`).join('')}</ol></details>
+ <div class="acts" style="justify-content:center"><button class="btn pri" data-act="pvsetup">Odveta</button><button class="btn" data-act="close">Zpět na mapu</button></div></div>`;
+ setTimeout(()=>{if(sa>sb){FX.snd.medal();FX.burst(card.querySelector('.pvscore'),30)}else FX.snd.done()},300);renderAll()}
+/* duch v bouři */
+function ghostHUD(){const g=S.ghost;if(!g)return'';return`<div class="ghost"><span class="lane"><i class="gb" id="gGhost"></i><i class="mb" id="gMe"></i></span><small>Duch: tvoje nejlepší bouře (${g.ok}/${g.n}, ${Math.floor(g.sec/60)}:${String(g.sec%60).padStart(2,'0')})</small></div>`}
+function ghostUpd(){const g=S.ghost;if(!g||!Q||Q.mode!=='boss')return;const el=(Date.now()-Q.t0)/1000,n=Q.qs.length;const gd=g.ts.filter(t=>t<=el).length,md=Q.ts?Q.ts.length:0;const a=document.getElementById('gGhost'),b=document.getElementById('gMe');if(a)a.style.left=(gd/n*100)+'%';if(b)b.style.left=(md/n*100)+'%'}
+setInterval(ghostUpd,1000);
+function ghostSave(ok,sec){const g=S.ghost;const better=!g||ok>g.ok||(ok===g.ok&&sec<g.sec);if(better&&Q.ts&&Q.ts.length===Q.qs.length){S.ghost={ok,n:Q.qs.length,sec,ts:Q.ts.slice(),d:td()};return !!g}return false}
+/* háčky do view/next */
+function modeHUD(){if(!Q)return;const d=card.querySelector('.dots'),nt=d&&d.nextElementSibling;
+ if(Q.mode==='duel'&&d){d.outerHTML=duelHUD();if(nt)nt.textContent=`Úroveň ${Q.lv} · porazíš ho správnými odpověďmi, za chybu přijdeš o srdíčko`}
+ if(Q.mode==='pvp'&&d){d.outerHTML=pvpHUD();if(nt)nt.remove();pvpTick()}
+ if(Q.mode==='boss'&&S.ghost&&d){d.insertAdjacentHTML('beforebegin',ghostHUD());ghostUpd()}}
+function modeNext(){if(Q.mode==='duel'){if(Q.hp<=0||Q.hearts<=0){finish();return true}Q.i++;if(Q.i>=Q.qs.length){const q=gen(Q.id);Q.qs.push(q)}view();return true}
+ if(Q.mode==='pvp'){clearInterval(pvT);Q.i++;if(Q.i<Q.qs.length){view();return true}const p=Q.P[Q.pl];p.res=Q.res.slice();if(Q.pl===0){Q.pl=1;Q.i=0;Q.res=[];pvpHand();return true}finish();return true}
+ return false}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='duel'){const id=b.dataset.id;close();duelStart(id)}
+ else if(a==='pvsetup'){if(Q)Q=null;pvpSetup()}
+ else if(a==='pvopp'){PV.opp=+b.dataset.i;PV.lim=OPP[PV.opp][1]?20:0;pvpSetup()}
+ else if(a==='pvarea'){PV.area=b.dataset.k;pvpSetup()}
+ else if(a==='pvlim'){PV.lim=+b.dataset.k;pvpSetup()}
+ else if(a==='pvgo')pvpStart();
+ else if(a==='pvready'){Q.t0=Date.now();view()}});
 
 renderAll();
 
