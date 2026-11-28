@@ -488,6 +488,20 @@ details.realbox .rbody{padding:0 22px 22px;display:flex;flex-direction:column;ga
 #tour .tnav{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 #tour .tnav small{margin-right:auto;color:#6a7a80}
 </style>
+<style id="tts-css">
+.say{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--line);background:#fff;background:light-dark(#fff,#16323c);color:var(--sea);cursor:pointer;vertical-align:middle;padding:0}
+body.tts .say{display:inline-flex}
+.say svg{width:22px;height:22px}
+.say.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+@media (prefers-reduced-motion:no-preference){.say.on{animation:sayPulse 1.2s ease-in-out infinite}}
+@keyframes sayPulse{50%{box-shadow:0 0 0 6px rgba(19,138,166,.25)}}
+.qrow{display:flex;gap:10px;align-items:flex-start}
+.qrow .qt{flex:1}
+.fb h3 .say{margin-left:auto;width:38px;height:38px}
+.hint .say{width:36px;height:36px;float:right;margin:-4px -4px 4px 8px}
+.help details p .say{float:right;margin:0 0 6px 10px}
+#tour .tnav .say{margin-right:4px}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1045,7 +1059,7 @@ function view(){const q=Q.qs[Q.i];Q.hint=false;Q.sel=null;Q.done=false;Q.ord=[];
  card.innerHTML=`<div class="qhead"><h2>${title()}</h2>${Q.mode==='boss'?'<span class="timer" id="timer">15:00</span>':''}<button class="btn" data-act="close">Zavřít</button></div>
  ${Q.mode==='boss'?'<div class="storm" aria-hidden="true"><div class="sky" id="sky"><svg class="cl" viewBox="0 0 46 32"><path d="M10 26a8 8 0 0 1 2-15 11 11 0 0 1 21 2 7 7 0 0 1 2 13z" fill="#4a626b" stroke="#18323a" stroke-width="2"/><path d="M24 22l-4 7h4l-2 4 7-8h-4l2-3z" fill="#e8b62c"/></svg></div><svg class="gy" viewBox="0 0 30 24"><path d="M3 10L15 3l12 7z" fill="#ff6a3d" stroke="#18323a" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v9M12 11v9M18 11v9M24 11v9" stroke="#18323a" stroke-width="2.2"/><path d="M3 21h24" stroke="#18323a" stroke-width="2.2" stroke-linecap="round"/></svg></div>':''}<div class="dots" aria-label="Úloha ${Q.i+1} z ${Q.qs.length}">${dots}</div>
  <p class="note">Úloha ${Q.i+1} z ${Q.qs.length}${Q.mode==='hunt'?' · '+islById(q.isl).name:''}</p>
- <div class="qt">${nb(q.t)}</div>${q.cube?`<div class="fig3"><div class="fig">${q.fig}</div><div class="c3d"><canvas id="c3d" aria-label="Stavba ve 3D, otáčej prstem"></canvas><span class="note">Otáčej stavbou prstem</span></div></div>`:q.fig?`<div class="fig">${q.fig}</div>`:''}${ans}
+ <div class="qrow"><div class="qt" id="qtxt">${nb(q.t)}</div>${Q.mode!=='boss'?SAY('#qtxt','Přečíst zadání'):''}</div>${q.cube?`<div class="fig3"><div class="fig">${q.fig}</div><div class="c3d"><canvas id="c3d" aria-label="Stavba ve 3D, otáčej prstem"></canvas><span class="note">Otáčej stavbou prstem</span></div></div>`:q.fig?`<div class="fig">${q.fig}</div>`:''}${ans}
  <div id="hintBox"></div><div id="fb"></div>
  <div class="acts" id="acts"><button class="btn pri" data-act="submit" id="sub" ${q.k==='num'?'':'disabled'}>Odeslat</button>${hintAllowed()?'<button class="btn" data-act="hint">Nápověda</button>':''}${q.k==='order'?'<button class="btn" data-act="ordreset">Znovu</button>':''}</div>`;
  if(Q.mode==='boss')tick();
@@ -1064,9 +1078,9 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
   if(q.k==='num'){const inp=document.getElementById('numin');Q.firstAns=inp.value;inp.value='';FX.shake(document.getElementById('numf'))}
   if(q.k==='grid')FX.shake(document.getElementById('gq'));
   if(q.k==='order'){Q.ord=[];document.getElementById('picked').innerHTML='';document.querySelectorAll('.oi').forEach(x=>x.classList.remove('used'));subEl.disabled=true;FX.shake(document.querySelector('.ord'))}
-  if(!Q.hint&&q.h)document.getElementById('hintBox').innerHTML=`<div class="hint"><b>Nápověda:</b> ${nb(q.h)}</div>`;Q.hint=true;
+  if(!Q.hint&&q.h)document.getElementById('hintBox').innerHTML=`<div class="hint" id="hintTxt">${SAY('#hintTxt','Přečíst nápovědu')}<b>Nápověda:</b> ${nb(q.h)}</div>`;Q.hint=true;
   document.querySelectorAll('#acts [data-act=hint]').forEach(x=>x.remove());
-  document.getElementById('fb').innerHTML=`<div class="fb try" role="status"><span class="fbava" aria-hidden="true">${AVA('think')}</span><h3>${FX.icon(false)}Skoro! Zkus to ještě jednou</h3><p>${q.k==='num'?`Odpověď ${nb(Q.firstAns)} nesedí. `:q.k==='mc'?'Tahle možnost to není. ':q.k==='grid'?(q.g.mode==='ap'?gridWhy(q):'Obrazec ještě není souměrný. '):'Pořadí nesedí. '}${q.h?'Pomůže ti nápověda.':'Přečti si úlohu ještě jednou.'} Za správnou odpověď na druhý pokus je půl bodu.</p></div>`;
+  document.getElementById('fb').innerHTML=`<div class="fb try" role="status"><span class="fbava" aria-hidden="true">${AVA('think')}</span><h3>${FX.icon(false)}Skoro! Zkus to ještě jednou${SAY('#fb .fb','Přečíst')}</h3><p>${q.k==='num'?`Odpověď ${nb(Q.firstAns)} nesedí. `:q.k==='mc'?'Tahle možnost to není. ':q.k==='grid'?(q.g.mode==='ap'?gridWhy(q):'Obrazec ještě není souměrný. '):'Pořadí nesedí. '}${q.h?'Pomůže ti nápověda.':'Přečti si úlohu ještě jednou.'} Za správnou odpověď na druhý pokus je půl bodu.</p></div>`;
   return}
  const second=!!Q.try;
  Q.done=true;const r=ok?(Q.hint||second?.5:1):0;Q.res[Q.i]=r;
@@ -1083,7 +1097,7 @@ function submit(){if(Q.done)return;const q=Q.qs[Q.i];let ok=false;
  if(q.k==='mc')document.querySelectorAll('.ch').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('right');else if(i===Q.sel)b.classList.add('wrong')});
  document.querySelectorAll('.oi,#numin,#gq .gc').forEach(b=>b.disabled=true);if(q.k==='grid'&&!ok)gridShowSol(q);NP.remove();
  const head=ok?(second?'Napodruhé správně!':Q.hint?'Správně, s nápovědou':'Správně!'):'Tentokrát ne';
- document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" role="status"><span class="fbava" aria-hidden="true">${AVA(ok?'happy':'oops')}</span><h3>${FX.icon(ok)}${head}</h3>${ok?'':`<p>Správná odpověď: <b>${nb(answerText(q))}</b></p>`}<p><b>Postup:</b> ${nb(q.s)}</p>${ok||Q.mode==='hunt'?'':'<p class="note">Úloha jde do Lovce chyb a vrátí se zítra.</p>'}</div>`;
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" role="status"><span class="fbava" aria-hidden="true">${AVA(ok?'happy':'oops')}</span><h3>${FX.icon(ok)}${head}${SAY('#fb .fb','Přečíst postup')}</h3>${ok?'':`<p>Správná odpověď: <b>${nb(answerText(q))}</b></p>`}<p><b>Postup:</b> ${nb(q.s)}</p>${ok||Q.mode==='hunt'?'':'<p class="note">Úloha jde do Lovce chyb a vrátí se zítra.</p>'}</div>`;
  if(ok)FX.float(document.querySelector('#fb .fb h3'),'+'+gain+' XP');
  document.getElementById('acts').innerHTML=`<button class="btn pri" data-act="next" id="nextBtn">${Q.i+1<Q.qs.length?'Další úloha':'Výsledek'}</button>`;if(!NP.touch())document.getElementById('nextBtn').focus();if(Q.mode==='duel')duelHit(r)}
 function next(){document.querySelectorAll('.fx-float').forEach(x=>x.remove());if(modeNext())return;Q.i++;if(Q.i>=Q.qs.length)finish();else view()}
@@ -1207,7 +1221,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='ordreset'&&!Q.done){Q.ord=[];document.getElementById('picked').innerHTML='';document.querySelectorAll('.oi').forEach(x=>x.classList.remove('used'));document.getElementById('sub').disabled=true}
  else if(a==='submit')submit();
  else if(a==='next')next();
- else if(a==='hint'&&!Q.done){Q.hint=true;document.getElementById('hintBox').innerHTML=`<div class="hint"><b>Nápověda:</b> ${nb(Q.qs[Q.i].h)} <span class="note">(za správnou odpověď s nápovědou je půl bodu)</span></div>`}
+ else if(a==='hint'&&!Q.done){Q.hint=true;document.getElementById('hintBox').innerHTML=`<div class="hint" id="hintTxt">${SAY('#hintTxt','Přečíst nápovědu')}<b>Nápověda:</b> ${nb(Q.qs[Q.i].h)} <span class="note">(za správnou odpověď s nápovědou je půl bodu)</span></div>`}
  else if(a==='real')realStart(b.dataset.code);
  else if(a==='rd')rdStart(b.dataset.id);
  else if(a==='rdlist')rdList();
@@ -1556,7 +1570,7 @@ const HELP=[
 function helpView(){dlg.classList.add('open');document.body.style.overflow='hidden';card.classList.remove('wide');
  card.innerHTML=`<div class="qhead"><h2>Jak se hraje</h2><button class="btn" data-act="close">Zavřít</button></div>
  <div class="helpava">${AVA('happy')}</div>
- <div class="help">${HELP.map(([h,t],i)=>`<details${i===0?' open':''}><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>
+ <div class="help">${HELP.map(([h,t],i)=>`<details${i===0?' open':''}><summary>${h}</summary><p>${SAY('self','Přečíst')}${t}</p></details>`).join('')}</div>
  <div class="acts"><button class="btn pri" data-act="tour">Provést hrou znovu</button><button class="btn" data-act="ranks">Přehled hodností</button></div>`}
 /* ---------- průvodce ---------- */
 const TOUR=[
@@ -1573,18 +1587,41 @@ const TOUR=[
 const TOURKEY='vyprava-pruvodce';let TI=-1;
 function tourStart(){if(dlg.classList.contains('open'))close();TI=0;let t=document.getElementById('tour');if(!t){document.body.insertAdjacentHTML('beforeend','<div id="tour" role="dialog" aria-modal="true" aria-label="Průvodce hrou"><div class="tmask" id="tmask"></div><div class="tbub" id="tbub"></div></div>')}tourShow()}
 function tourShow(){const [sel,txt]=TOUR[TI],el=sel&&document.querySelector(sel),m=document.getElementById('tmask'),bb=document.getElementById('tbub');
- bb.innerHTML=`<span class="tava">${AVA(TI===TOUR.length-1?'happy':'neutral')}</span><div><p>${txt}</p><div class="tnav"><small>${TI+1} / ${TOUR.length}</small><button class="btn" data-act="tskip">${TI===TOUR.length-1?'Zavřít':'Přeskočit'}</button>${TI<TOUR.length-1?'<button class="btn pri" data-act="tnext">Další</button>':'<button class="btn pri" data-act="tskip">Jdu na to!</button>'}</div></div>`;
+ bb.innerHTML=`<span class="tava">${AVA(TI===TOUR.length-1?'happy':'neutral')}</span><div><p>${txt}</p><div class="tnav"><small>${TI+1} / ${TOUR.length}</small>${SAY('#tbub p','Přečíst')}<button class="btn" data-act="tskip">${TI===TOUR.length-1?'Zavřít':'Přeskočit'}</button>${TI<TOUR.length-1?'<button class="btn pri" data-act="tnext">Další</button>':'<button class="btn pri" data-act="tskip">Jdu na to!</button>'}</div></div>`;
+ if(FX.on&&TI>0)TTS.say(txt,bb.querySelector('.say'));
  if(el){el.scrollIntoView({block:'center'});}else window.scrollTo(0,0);
  requestAnimationFrame(()=>{const W=innerWidth,H=innerHeight;let r=el?el.getBoundingClientRect():null;
   if(r){const p=8;m.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px;opacity:1`}else m.style.cssText=`left:${W/2}px;top:${H/2}px;width:0;height:0;opacity:1`;
   const bw=Math.min(440,W-24),bh=bb.offsetHeight||170;let top,left=Math.max(12,Math.min(W-bw-12,(r?r.left+r.width/2:W/2)-bw/2));
   if(!r)top=H/2-bh/2;else if(r.bottom+16+bh<H)top=r.bottom+16;else if(r.top-16-bh>0)top=r.top-16-bh;else top=Math.max(12,H-bh-12);
   bb.style.cssText=`width:${bw}px;left:${left}px;top:${top}px`;FX.snd.tap()})}
-function tourEnd(){const t=document.getElementById('tour');if(t)t.remove();TI=-1;try{localStorage.setItem(TOURKEY,'1')}catch(e){}}
+function tourEnd(){TTS.stop();const t=document.getElementById('tour');if(t)t.remove();TI=-1;try{localStorage.setItem(TOURKEY,'1')}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='help')helpView();else if(a==='tour'){tourStart()}else if(a==='tnext'){TI++;tourShow()}else if(a==='tskip')tourEnd()});
 window.addEventListener('resize',()=>{if(TI>=0)tourShow()});
 (()=>{let seen=false;try{seen=!!localStorage.getItem(TOURKEY)}catch(e){}if(!seen)setTimeout(()=>{if(!dlg.classList.contains('open'))tourStart()},900)})();
+
+/* ---------- hlasový doprovod ---------- */
+const TTS={v:null,ok:false,
+ init(){if(!('speechSynthesis' in window))return;const pv=()=>{const vs=speechSynthesis.getVoices()||[];const v=vs.find(x=>/^cs/i.test(x.lang)&&/zuzana/i.test(x.name))||vs.find(x=>/^cs/i.test(x.lang));if(v){TTS.v=v;TTS.ok=true;document.body.classList.add('tts')}};pv();try{speechSynthesis.addEventListener('voiceschanged',pv)}catch(e){speechSynthesis.onvoiceschanged=pv}},
+ frw(n,d){const den={2:'polovin',3:'třetin',4:'čtvrtin',5:'pětin',6:'šestin',7:'sedmin',8:'osmin',9:'devítin',10:'desetin',12:'dvanáctin',100:'setin'}[d];if(!den)return`${n} lomeno ${d}`;return n==1?`jedna ${den}a`:n==2?`dvě ${den}y`:n<5?`${n} ${den}y`:`${n} ${den}`},
+ text(el,ma){const c=el.cloneNode(true);c.querySelectorAll('.say,button,svg,.fbava,.note').forEach(x=>x.remove());c.querySelectorAll('.fr').forEach(f=>{const s=f.querySelectorAll('span');f.replaceWith(' '+TTS.frw(+s[0].textContent,+s[1].textContent)+' ')});
+  c.querySelectorAll('u').forEach(u=>{if(u.textContent.trim()==='?')u.replaceWith(ma?' kolik ':' … vynechané písmeno … ')});
+  let t=c.textContent.replace(/\u00a0/g,' ').replace(/\s+/g,' ');
+  const U={'cm²':['centimetr čtvereční','centimetry čtvereční','centimetrů čtverečních','centimetru čtverečního'],'m²':['metr čtvereční','metry čtvereční','metrů čtverečních','metru čtverečního'],'km':['kilometr','kilometry','kilometrů','kilometru'],'cm':['centimetr','centimetry','centimetrů','centimetru'],'mm':['milimetr','milimetry','milimetrů','milimetru'],'dm':['decimetr','decimetry','decimetrů','decimetru'],'m':['metr','metry','metrů','metru'],'kg':['kilogram','kilogramy','kilogramů','kilogramu'],'g':['gram','gramy','gramů','gramu'],'Kč':['koruna','koruny','korun','koruny'],'min':['minuta','minuty','minut','minuty'],'l':['litr','litry','litrů','litru'],'h':['hodina','hodiny','hodin','hodiny']};
+  const NW='(?![A-Za-zÁ-ž²])';
+  t=t.replace(new RegExp('(\\d+(?:,\\d+)?)\\s*(cm²|m²|km|cm|mm|dm|kg|Kč|min|m|g|l|h)'+NW,'g'),(all,n,u)=>{const f=U[u],v=parseFloat(n.replace(',','.'));const w=/,/.test(n)?f[3]:v===1?f[0]:v>=2&&v<=4?f[1]:f[2];return n+' '+w});
+  t=t.replace(new RegExp('(^|[^A-Za-zÁ-ž])(cm²|km|cm|mm|Kč)'+NW,'g'),(all,pre,u)=>pre+U[u][2]);
+  t=t.replace(/\b(\d{1,2}):(\d{2})\b/g,(a,h,m)=>m==='00'?h+' hodin':h+' hodin '+(+m)+' minut');
+  t=t.replace(/(\d|\?)\s*:\s*(?=\d|\?)/g,'$1 děleno ').replace(/[×·]/g,' krát ').replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/=/g,' se rovná ').replace(/≥/g,' aspoň ').replace(/→/g,', potom ');
+  t=t.replace(/\s+/g,' ').replace(/(^|\s)\?(?=\s|$)/g,'$1kolik').replace(/_/g,' … ');
+  return t.replace(/\s+/g,' ').trim()},
+ say(t,btn){if(!TTS.ok||!t)return;const on=btn&&btn.classList.contains('on');TTS.stop();if(on)return;const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';try{if(TTS.v)u.voice=TTS.v}catch(e){}u.rate=.95;u.pitch=1.05;if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)},
+ stop(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.say.on').forEach(b=>b.classList.remove('on'))}};
+const SAY=(src,lbl)=>`<button class="say" data-act="say" data-src="${src}" aria-label="${lbl||'Přečíst nahlas'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=say]');if(!b)return;e.stopPropagation();const el=b.dataset.src==='self'?b.parentElement:document.querySelector(b.dataset.src);if(!el)return;const q=Q&&Q.qs&&Q.qs[Q.i];const ma=q?(islById(q.isl)||{}).sub==='MA':true;TTS.say(TTS.text(el,ma),b)},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&['close','next','submit','tnext','tskip','pvready'].includes(a.dataset.act))TTS.stop()});
+TTS.init();
 
 renderAll();
 
